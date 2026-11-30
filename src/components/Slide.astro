@@ -1,0 +1,22 @@
+---
+/**
+ * One slide. The deck practises what the talk preaches: a custom tag, with
+ * the layout as an attribute rather than a class.
+ */
+interface Props {
+  layout?: "default" | "title" | "statement" | "section";
+  tone?: "blue" | "magenta" | "red" | "navy";
+  /** Which background shape arrangement to use: 1, 2 or 3. */
+  shapes?: number;
+  minutes?: number;
+  label?: string;
+}
+
+const { layout = "default", tone, shapes, minutes, label } = Astro.props;
+---
+
+<deck-slide layout={layout} tone={tone} shapes={shapes} minutes={minutes} label={label}>
+  <deck-content>
+    <slot />
+  </deck-content>
+</deck-slide>

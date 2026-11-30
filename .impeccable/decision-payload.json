@@ -1,0 +1,241 @@
+{
+ "title": "Choose the deck's visual world",
+ "question": "Four rubberhose takes on the TAC deck. Pick one, steer it, or re-roll. Code slides keep their current treatment in every option.",
+ "options": [
+  {
+   "id": "assigned",
+   "kind": "assigned",
+   "label": "Rubberhose Noir",
+   "kicker": "THE ROLL",
+   "lineage": "1930s black-and-white cartoon shorts",
+   "thesis": "The talk as a cartoon short: cream ink on black film, one red spot colour, irises between slides.",
+   "palette": [
+    "#100e0c",
+    "#efe6cf",
+    "#e0482f",
+    "#6b655c"
+   ],
+   "materials": [
+    "film grain and gate flicker",
+    "brush ink line",
+    "iris vignette"
+   ],
+   "viewport": "Title card in an iris on black film: bouncy hand-lettered TAC, a noodle-limbed <tac-alert> mascot tipping its hat.",
+   "risk": "Grain and flicker must stay subtle, or code legibility and Reduce Motion suffer.",
+   "raised": [
+    {
+     "from": "challenger-oscilloscope",
+     "raise": "Every element registers to one fixed film-frame grid. Nothing floats."
+    },
+    {
+     "from": "challenger-emission-rail",
+     "raise": "Good and bad are drawn, not just coloured: a steady ink line for good, a boiling, wobbling line for bad."
+    },
+    {
+     "from": "challenger-glazier",
+     "raise": "Red is reserved for the one thing that matters on each slide."
+    },
+    {
+     "from": "challenger-crane",
+     "raise": "One uncut reel: every slide change is an iris closing on the last frame and opening the next."
+    }
+   ],
+   "html": ".impeccable/sketches/assigned.html"
+  },
+  {
+   "id": "model-pick",
+   "kind": "pick",
+   "kicker": "IMPECCABLE\u2019S PICK",
+   "label": "The Model Sheet",
+   "lineage": "animation studio character model sheets",
+   "thesis": "Each component is a cartoon character with a model sheet: the tag is the character, attributes are its poses.",
+   "palette": [
+    "#f3efe4",
+    "#3b6fd8",
+    "#2b2b2b",
+    "#d6453a"
+   ],
+   "materials": [
+    "animation paper with peg holes",
+    "blue construction pencil",
+    "inked final line"
+   ],
+   "viewport": "A model sheet for <tac-alert>: turnaround poses labelled alert-level=\"info|warning|error\", construction circles in blue pencil.",
+   "risk": "A light paper ground: you said you'd present dark. Also the most literal reading of 'rubberhose meets components'.",
+   "html": ".impeccable/sketches/model-pick.html"
+  },
+  {
+   "id": "challenger-woodblock",
+   "kind": "challenger",
+   "catalogId": "posters-covers-sleeves-dong-ho-shell-ground",
+   "label": "Print-Order Woodblock",
+   "verdict": "competitive",
+   "lineage": "folk woodblock prints, one block per colour",
+   "thesis": "Rubberhose characters printed block by block: tag first, attributes next, classes last, like cascade layers.",
+   "palette": [
+    "#efe3c8",
+    "#c8372d",
+    "#e8b52a",
+    "#2c3e7a",
+    "#151311"
+   ],
+   "materials": [
+    "shimmering shell-coated paper",
+    "flat mineral pigment",
+    "black keyblock outline"
+   ],
+   "viewport": "The mascot printed in three passes on screen, each pass labelled Tag, Attributes, Classes.",
+   "case": "Strong on product clarity: print order is the methodology. Weaker on audience identification.",
+   "risk": "Flat pigment fields can fight code blocks for attention.",
+   "hero": "https://impeccable.style/worlds/cards/posters-covers-sleeves-dong-ho-shell-ground-hero.webp",
+   "html": ".impeccable/sketches/woodblock.html"
+  },
+  {
+   "id": "challenger-patent",
+   "kind": "challenger",
+   "catalogId": "notation-diagram-systems-patent-drawing-sheet",
+   "label": "Patent Drawing",
+   "verdict": "competitive",
+   "lineage": "utility patent drawing sheets",
+   "thesis": "TAC as a patented contraption: a rubberhose mascot exploded into numbered parts, each numeral an attribute.",
+   "palette": [
+    "#fbfaf6",
+    "#151515",
+    "#b3202f"
+   ],
+   "materials": [
+    "india ink line",
+    "section hatching",
+    "curved leader lines"
+   ],
+   "viewport": "Fig. 1: <tac-alert> exploded along dashed axes, numerals 10 to 40 leading to its attributes.",
+   "case": "Strong on product clarity: an exploded component is the API. Developers enjoy technical drawings, but it is less fun.",
+   "risk": "Ink on white bond is light, and it is the most serious of the four.",
+   "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-patent-drawing-sheet-hero.webp",
+   "html": ".impeccable/sketches/patent.html"
+  },
+  {
+   "id": "challenger-oscilloscope",
+   "kind": "challenger",
+   "catalogId": "scientific-notation-oscilloscope-signal-bench",
+   "label": "Signal Bench",
+   "verdict": "declined",
+   "lineage": "CRT oscilloscope",
+   "thesis": "Phosphor trace on a measured graticule.",
+   "palette": [
+    "#0b0f0b",
+    "#7dff7a",
+    "#ffb347"
+   ],
+   "materials": [
+    "phosphor glow",
+    "etched graticule"
+   ],
+   "viewport": "A waveform locking still on a ten-division grid.",
+   "case": "Loses both axes: no rubberhose fun, and a meetup room does not live on the signal bench.",
+   "kept": "One measured grid every element registers to.",
+   "risk": "Cold, and fights the pinned rubberhose style.",
+   "hero": "https://impeccable.style/worlds/cards/scientific-notation-oscilloscope-signal-bench-hero.webp"
+  },
+  {
+   "id": "challenger-emission-rail",
+   "kind": "challenger",
+   "catalogId": "operate-c-emission-line-rail",
+   "label": "Emission Line Rail",
+   "verdict": "declined",
+   "lineage": "glass spectrograms",
+   "thesis": "State carried by line form, not hue.",
+   "palette": [
+    "#2a2a2a",
+    "#e8e2d4",
+    "#f5c542"
+   ],
+   "materials": [
+    "charcoal continuum",
+    "hairline emission lines"
+   ],
+   "viewport": "One off-centre rail with ticks for every slide.",
+   "case": "Loses both axes: too austere for a fun-first talk.",
+   "kept": "Good and bad shown by line form, so meaning never rests on colour alone.",
+   "risk": "Austere.",
+   "hero": "https://impeccable.style/worlds/cards/operate-c-emission-line-rail-hero.webp"
+  },
+  {
+   "id": "challenger-glazier",
+   "kind": "challenger",
+   "catalogId": "craft-making-glazier-colorfield-partition",
+   "label": "Glazier Partition",
+   "verdict": "declined",
+   "lineage": "steel-framed glass walls",
+   "thesis": "Clear panes with one saturated note.",
+   "palette": [
+    "#111111",
+    "#e9eef0",
+    "#1f4fbf",
+    "#d9902b"
+   ],
+   "materials": [
+    "black glazing bars",
+    "seeded glass"
+   ],
+   "viewport": "A wall elevation with one lit cobalt pane.",
+   "case": "Loses both axes: elegant, but no cartoon energy.",
+   "kept": "The accent colour is reserved for what matters now.",
+   "risk": "Too calm.",
+   "hero": "https://impeccable.style/worlds/cards/craft-making-glazier-colorfield-partition-hero.webp"
+  },
+  {
+   "id": "challenger-crane",
+   "kind": "challenger",
+   "catalogId": "paper-folds-pleats-deployable-orizuru-crane-sequence",
+   "label": "Crane Fold Sequence",
+   "verdict": "declined",
+   "lineage": "origami fold diagrams",
+   "thesis": "One uncut sheet folded step by step.",
+   "palette": [
+    "#c8321f",
+    "#f4efe6",
+    "#1a1a1a",
+    "#c9a227"
+   ],
+   "materials": [
+    "washi fibre",
+    "crease lines"
+   ],
+   "viewport": "Fold 1 of 32 in a margin column.",
+   "case": "Loses both axes: beautiful, but foreign to the room and to rubberhose.",
+   "kept": "One continuous reel: each slide continues the last frame instead of cutting.",
+   "risk": "Off-brief.",
+   "hero": "https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-orizuru-crane-sequence-hero.webp"
+  }
+ ],
+ "reroll": {
+  "registers": [
+   "safer",
+   "bolder"
+  ]
+ },
+ "buildPath": {
+  "value": "code",
+  "toggle": false
+ },
+ "canon": true,
+ "canonCard": {
+  "kind": "canon",
+  "label": "The dev-conference standard",
+  "thesis": "Black slides, big white type, one blue accent, code front and centre.",
+  "palette": [
+   "#0a0a0a",
+   "#fafafa",
+   "#3b82f6"
+  ],
+  "materials": [
+   "flat black",
+   "system sans",
+   "syntax-highlighted code"
+  ],
+  "viewport": "A huge white headline on black, a code block below.",
+  "risk": "Clean and safe, and it drops the fun you said you lean on."
+ },
+ "steer": true
+}

@@ -1,0 +1,49 @@
+---
+type: section
+tone: red
+minutes: 6
+label: Live demo
+---
+
+## Re-brand a site from one file. *What could possibly go wrong?*
+
+<deck-columns>
+
+<deck-card>
+
+1. Generate it, enable it, make it default
+2. Edit `tokens.css`: colour, then spacing
+3. Add `gap` and `background-color` to a group
+4. Change roundness and palette in settings
+
+</deck-card>
+
+<CodeBlock size="sm">
+
+```bash
+ddev exec vendor/bin/dr generate-theme demo \
+  --name "Demo" \
+  --starterkit tac_starterkit \
+  --path themes/custom
+
+ddev drush theme:enable demo
+ddev drush config:set \
+  system.theme default demo -y
+ddev drush cr
+```
+
+</CodeBlock>
+
+</deck-columns>
+
+<Notes>
+
+- Before the talk: `ddev start`, log in, open the site and `tokens.css` side by side. Make the editor font big.
+- Backup: a pre-built demo theme and screenshots, for when the network or DDEV has opinions.
+- Budget is six minutes. If step 3 or 4 runs over, skip it. Step 2 is the payoff.
+- Step 2: uncomment the example block in `tokens.css`, save, `drush cr`, reload. Then raise `--tac-spacing` and watch everything scale.
+- Step 3: in Canvas or a Twig template, add `gap="lg" background-color="muted"` to a group. These are utility attributes. They set custom properties, never declarations. No new CSS, no new classes.
+- Step 4: Appearance › Settings › Demo. Point out the live WCAG AA contrast summary. Site builders and clients change the brand with no ticket.
+- The payoff to say aloud: you changed the whole site and did not open one component.
+
+</Notes>

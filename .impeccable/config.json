@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-11-25T00:37:57.998Z",
+        "reason": "Claude: Geist Mono is used for code only; the user asked for code slides to stay as they are"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "src/layouts/Deck.astro"
+        ],
+        "createdAt": "2026-11-25T00:37:58.021Z",
+        "reason": "Claude: false positive; deck-sticker shadow is an offset ink shadow (calc offsets), not a zero-offset coloured glow"
+      }
+    ]
+  }
+}

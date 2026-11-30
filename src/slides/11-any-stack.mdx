@@ -1,0 +1,55 @@
+---
+minutes: 1.5
+label: "Any stack, today."
+---
+
+## Use it *today.* Any stack.
+
+<deck-columns count="3">
+
+<CodeBlock title="Plain HTML">
+
+```html
+<tac-alert
+  alert-level="error">
+  …
+</tac-alert>
+```
+
+</CodeBlock>
+
+<CodeBlock title="React">
+
+```jsx
+<tac-alert
+  alert-level={level}>
+  {children}
+</tac-alert>
+```
+
+</CodeBlock>
+
+<CodeBlock title="This deck (Astro)">
+
+```html
+<deck-card
+  tone="bad">
+  …
+</deck-card>
+```
+
+</CodeBlock>
+
+</deck-columns>
+
+<deck-muted>Same CSS everywhere. The CSS needs no build step.</deck-muted>
+
+<Notes>
+
+- The method is HTML and CSS. Every stack outputs HTML, so every stack can use it.
+- The CSS does not change between the three examples.
+- This deck is the proof. It is Astro, not Drupal. Every layout and card is a custom tag with attributes.
+- Your next component does not need a new theme. Write that one component this way.
+- Next: does it scale? We built a whole design system to find out.
+
+</Notes>

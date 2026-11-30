@@ -1,0 +1,45 @@
+---
+type: statement
+tone: magenta
+minutes: 1
+label: "Proof: the platform"
+---
+
+# The web platform *is the framework.*
+
+<deck-columns count="3">
+
+<deck-card>
+
+## Plain CSS
+
+The features you just saw. No preprocessor.
+
+</deck-card>
+
+<deck-card>
+
+## No build step
+
+You edit it. The browser loads it. Node only lints.
+
+</deck-card>
+
+<deck-card>
+
+## Drupal native
+
+One SDC per tag. Attributes become props.
+
+</deck-card>
+
+</deck-columns>
+
+<Notes>
+
+- Part two: does it scale? We built a whole Drupal base theme this way to find out.
+- Each idea has a home in Drupal. Tag becomes a component. Attributes become props in `.component.yml`. Values become `--tac-*` tokens.
+- The developer headline: clone, enable, edit, reload. That is the whole workflow.
+- Canvas is optional. Every component works in Twig.
+
+</Notes>

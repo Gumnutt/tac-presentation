@@ -1,0 +1,62 @@
+---
+minutes: 2
+label: "Interactive, zero JS: accordion"
+---
+
+## Interactive. *Zero JavaScript.*
+
+<deck-columns middle>
+
+<CodeBlock title="Accordion markup" size="sm">
+
+```html
+<details data-component-id="tac:accordion">
+  <summary>
+    <h3>Do I need a build step?</h3>
+    <tac-accordion-toggle aria-hidden="true">
+      …
+    </tac-accordion-toggle>
+  </summary>
+  <tac-accordion-content>…</tac-accordion-content>
+</details>
+```
+
+</CodeBlock>
+
+<CodeBlock title="components/accordion/accordion.css (trimmed)" size="sm">
+
+```css
+details[data-component-id="tac:accordion"] {
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    block-size: 0;
+    transition-property:
+      block-size, content-visibility;
+    transition-behavior: allow-discrete;
+  }
+  &[open]::details-content {
+    block-size: auto;
+  }
+}
+```
+
+</CodeBlock>
+
+</deck-columns>
+
+<deck-muted>Native element first. The browser does the rest.</deck-muted>
+
+<Notes>
+
+- This is the TAC theme's real accordion. Native element first, so the root is a `details`, not a custom tag.
+- The browser does open, close, keyboard and the expanded state for screen readers.
+- If asked: `accordion.js` exists, but it only opens every answer in the Canvas editor. Visitors run no accordion JavaScript.
+- One answer at a time is the exception. The accordion container uses a few lines of JS to give its accordions a shared `name`. The browser does the rest.
+- The open animation is CSS. Where `::details-content` is not supported, it snaps open. Reduce Motion drops the duration.
+- Custom tags only fill gaps: the toggle icon and the content wrapper.
+- Drupal adds `data-component-id` when the component renders. The CSS uses it to find the accordion and to skip the admin UI's `details`.
+- When CSS cannot do it, add JavaScript. Tabs need arrow keys, so `tabs.js` sets `aria-selected` and `hidden`. The CSS styles those attributes.
+- That is Standard 5: CSS first. JavaScript toggles attributes. It never writes styles.
+
+</Notes>

@@ -1,0 +1,33 @@
+---
+minutes: 1.5
+label: "Style API: utility attributes"
+---
+
+## Utility attributes
+
+<CodeBlock title="Customise in markup" size="xl">
+
+```html
+<tac-group gap="sm"
+           padding-inline="lg"
+           background-color="muted">
+  …
+</tac-group>
+```
+
+</CodeBlock>
+
+<deck-muted>No new CSS. No new classes.</deck-muted>
+
+<Notes>
+
+- Sizes: `gap`, `flow`, `padding` and `margin` (with `-inline`, `-block`, `-before`, `-after`) and `radius` take `sm md lg xl`.
+- `background-color` takes `primary secondary accent muted`.
+- Components opt in by reading the property.
+- Each utility is a typed `@property` that does not inherit. A group's `gap` stays out of nested cards.
+- Utilities set custom properties, never declarations. Specificity stays flat. Each component decides what to do with them.
+- Three inherit on purpose: `--tac-flow-space` (children read it), `--tac-radius` (the roundness setting sets it once) and `--tac-layout-gap` (layout primitives only).
+- Because `var()` fallbacks never fire, put defaults on the component token.
+- Text elements have no margin. The container sets the space, with `flow` or `gap`.
+
+</Notes>

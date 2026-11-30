@@ -1,0 +1,21 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>Colour Block</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Figtree:wght@500;700&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf3e0;--peach:#f7b9a1;--teal:#8fd3cc;--mus:#f3c64c;--ink:#2a1d16}
+body{margin:0;background:var(--cream)}
+.f{position:relative;width:1440px;height:900px;overflow:hidden;background:var(--cream);color:var(--ink);font-family:Figtree,sans-serif;display:grid;grid-template-columns:1.25fr 1fr}
+.l{padding:90px 72px}
+h1{font-family:Merriweather;font-weight:900;font-size:96px;line-height:1.02;margin:0 0 28px}
+p{font-size:26px;max-width:560px;line-height:1.4;margin:0 0 36px}
+.btn{display:inline-block;background:var(--mus);border:3px solid var(--ink);border-radius:10px;padding:14px 24px;font-weight:700;font-size:22px;box-shadow:6px 6px 0 var(--ink)}
+.r{background:var(--teal);padding:80px 64px;display:flex;flex-direction:column;gap:30px;border-left:3px solid var(--ink)}
+.card{background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:22px 26px;box-shadow:8px 8px 0 var(--ink)}
+.card h3{font-family:Merriweather;font-weight:900;font-size:30px;margin:0 0 10px}
+.card code{font-family:"Geist Mono";font-size:21px}
+.bad{background:var(--peach)}
+.by{position:absolute;left:72px;bottom:44px;font-size:20px}
+</style></head><body><div class="f">
+<div class="l"><h1>Tag, Attributes, Classes.</h1><p>A Drupal 11 base theme where the web platform is the framework.</p><span class="btn">composer require drupal/tac</span></div>
+<div class="r"><div class="card bad"><h3>Not this</h3><code>&lt;div class="alert alert--error"&gt;</code></div><div class="card"><h3>This</h3><code>&lt;tac-alert alert-level="error"&gt;</code></div></div>
+<p class="by">Brynn Briedis · Pragma · methodology by Jordan Brennan</p>
+</div></body></html>

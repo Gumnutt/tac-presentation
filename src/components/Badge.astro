@@ -1,0 +1,25 @@
+---
+/**
+ * A round sticker with text running around its edge, and a number (or a
+ * dot) in the middle. Decorative: whatever it says must also be on the
+ * slide as real text.
+ *
+ *   <Badge ring="Standard · Standard · Standard · ">1</Badge>
+ *   <Badge ring="Methodology by Jordan Brennan · " tone="coral" placement="bottom" />
+ */
+interface Props {
+  ring: string;
+  tone?: "yellow" | "coral" | "cream";
+  placement?: "bottom";
+  turn?: "right";
+}
+const { ring, tone, placement, turn } = Astro.props;
+---
+
+<deck-sticker tone={tone} placement={placement} turn={turn} aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <defs><path id="deck-sticker-ring" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0" /></defs>
+    <text><textPath href="#deck-sticker-ring" textLength="448" lengthAdjust="spacing">{ring.toUpperCase()}</textPath></text>
+  </svg>
+  <span><slot /></span>
+</deck-sticker>

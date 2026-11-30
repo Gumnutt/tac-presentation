@@ -1,0 +1,37 @@
+---
+minutes: 1.5
+label: "Standard 2: Attributes second"
+---
+
+## Attributes second
+
+<Badge ring="Standard 2 · Standard 2 · " turn="right">2</Badge>
+
+<deck-columns middle>
+
+- <b>Variants</b> pick a look: `alert-level="error"`.
+- <b>Booleans</b> switch things on: `dismissible`.
+- <b>Utilities</b> set space and surface: `gap`, `radius`.
+- <b>State</b> needs an ARIA twin: `expanded aria-expanded="true"`.
+
+```html
+<!-- Native HTML already works this way -->
+<button type="submit" disabled>Save</button>
+
+<!-- TAC components follow suit -->
+<tac-alert alert-level="warning" dismissible>
+  …
+</tac-alert>
+<tac-group direction="row" gap="sm">…</tac-group>
+```
+
+</deck-columns>
+
+<Notes>
+
+- Read the markup and you know the variant. You need no stylesheet.
+- Together, the attributes are the component's public API.
+- Utility attributes also cover `padding-*` and `margin-*`.
+- The ARIA twin rule is Standard 9a. A screen reader sees `aria-expanded`. It does not see `expanded`.
+
+</Notes>

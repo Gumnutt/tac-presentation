@@ -1,0 +1,49 @@
+---
+/**
+ * One page per slide, at /1/, /2/ and so on. Moving between them is a normal
+ * navigation, animated by cross-document View Transitions.
+ */
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Deck from "../layouts/Deck.astro";
+import Slide from "../components/Slide.astro";
+import CodeBlock from "../components/CodeBlock.astro";
+import Notes from "../components/Notes.astro";
+import LiveAlert from "../components/LiveAlert.astro";
+import Badge from "../components/Badge.astro";
+import { getSlides } from "../lib/slides";
+
+export const getStaticPaths = (async () => {
+  const slides = await getSlides();
+  return slides.map((entry, i) => ({
+    params: { n: String(i + 1) },
+    props: {
+      entry,
+      position: i + 1,
+      total: slides.length,
+      // The most recent poster colour, for the progress bar.
+      sectionTone: slides
+        .slice(0, i + 1)
+        .findLast((s) => s.data.tone)?.data.tone,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry, position, total, sectionTone } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+
+// Components every slide can use without importing them.
+const components = { CodeBlock, Notes, LiveAlert, Badge };
+---
+
+<Deck
+  title={`${position}. ${data.label ?? "Slide"} · TAC`}
+  position={position}
+  total={total}
+  sectionTone={sectionTone}
+>
+  <Slide layout={data.type} tone={data.tone} shapes={((position - 1) % 3) + 1} minutes={data.minutes} label={data.label}>
+    <Content components={components} />
+  </Slide>
+</Deck>

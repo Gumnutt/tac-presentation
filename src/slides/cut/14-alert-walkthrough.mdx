@@ -1,0 +1,55 @@
+---
+minutes: 1.5
+label: "Style API: alert walkthrough"
+---
+
+## One token to *rule them all*
+
+<deck-columns middle wide="start">
+
+<CodeBlock title="components/alert/alert.css (trimmed)" size="sm">
+
+```css
+tac-alert {
+  /* One colour drives the rest */
+  --tac-alert-level-color: var(--tac-color-info);
+  --tac-alert-background-color: color-mix(
+    in oklab,
+    var(--tac-alert-level-color) 10%,
+    var(--tac-color-background)
+  );
+  --tac-alert-gap: calc(var(--tac-spacing) * 3.5);
+
+  gap: var(--tac-alert-gap);
+  background-color: var(--tac-alert-background-color);
+
+  &[gap] {
+    --tac-alert-gap: var(--tac-gap);
+  }
+  &[alert-level="error"] {
+    --tac-alert-level-color: var(--tac-color-error);
+  }
+}
+```
+
+</CodeBlock>
+
+<deck-stack>
+
+<LiveAlert />
+
+- Each variant sets **one** token.
+- Change `--tac-color-error` once. Every error alert follows.
+
+</deck-stack>
+
+</deck-columns>
+
+<Notes>
+
+- This is `alert.css`, trimmed. The alert is live. This CSS styles it. It cycles info, warning, error, and only the attribute changes.
+- Point at the variant block. That is the entire variant system. Really.
+- `color-mix()` tints the surface, border and text from that one token.
+- Every level meets WCAG AA, in light and dark.
+
+</Notes>

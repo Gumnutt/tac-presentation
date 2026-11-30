@@ -1,0 +1,26 @@
+---
+/**
+ * Wraps a fenced code block to give it a title bar or a size.
+ *
+ *   <CodeBlock title="alert.css" size="sm">
+ *
+ *   ```css
+ *   tac-alert { … }
+ *   ```
+ *
+ *   </CodeBlock>
+ *
+ * Plain fenced blocks need no wrapper.
+ */
+interface Props {
+  title?: string;
+  size?: "sm" | "lg" | "xl";
+}
+
+const { title, size } = Astro.props;
+---
+
+<deck-code size={size}>
+  {title && <deck-code-title>{title}</deck-code-title>}
+  <slot />
+</deck-code>

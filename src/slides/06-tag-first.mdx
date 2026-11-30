@@ -1,0 +1,38 @@
+---
+minutes: 1.5
+label: "Standard 1: Tag first"
+---
+
+## Tag first
+
+<Badge ring="Standard 1 · Standard 1 · ">1</Badge>
+
+<deck-columns middle>
+
+- Native element first: `button`, `details`, `dialog`.
+- Nothing native? Invent a `tac-` noun.
+- A `div` is not a component.
+- Wrap a native element, or declare `role` and `aria-*`.
+
+```css
+/* Native tag first */
+button { … }
+details { … }
+
+/* Custom tag for a genuinely new thing */
+tac-alert { … }
+tac-card { … }
+
+/* Children are tags too, not div.class */
+tac-alert-content { … }
+```
+
+</deck-columns>
+
+<Notes>
+
+- You need no JavaScript. Browsers treat unknown hyphenated tags as inline elements, and you can style them.
+- The `tac-` prefix avoids clashes with future HTML elements. HTML promises never to add a tag with a hyphen.
+- Neither is a `span`.
+
+</Notes>

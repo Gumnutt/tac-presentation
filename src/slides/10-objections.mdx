@@ -1,0 +1,53 @@
+---
+minutes: 2.5
+label: Objections
+---
+
+## Yes, but…
+
+<deck-columns>
+
+<deck-card>
+
+### "I already have components."
+
+Your props still assemble classes. Here, the HTML is the API.
+
+</deck-card>
+
+<deck-card>
+
+### "Tailwind, in attributes?"
+
+A short, fixed list. Every value a token. Components opt in.
+
+</deck-card>
+
+<deck-card>
+
+### "Isn't this just BEM?"
+
+Same idea, HTML's syntax. `[gap]` weighs the same as `.gap`.
+
+</deck-card>
+
+<deck-card>
+
+### "Accessibility?"
+
+Native element first. State gets an ARIA twin.
+
+</deck-card>
+
+</deck-columns>
+
+<Notes>
+
+- Answer the doubts before the room asks them. Spend the most time on the first two.
+- Components: a React or Twig component with props is good. But inside, it still joins class strings for each variant. With TAC, the prop becomes an attribute. The CSS reads that attribute directly. No class mapping, in any stack. You can read the variant in dev tools.
+- Utility attributes: there are a few, not hundreds. `gap`, `flow`, `padding`, `margin` and `radius` take `sm`, `md`, `lg` or `xl`. `background-color` takes four palette names.
+- They set a custom property, never a declaration. Each component decides if it reads that property. A typed `@property` stops a group's `gap` leaking into nested cards.
+- BEM: `.alert--error` and `alert-level="error"` carry the same information. Only one is HTML's own pattern. An attribute selector and a class selector have equal specificity.
+- Accessibility: Standard 1 says use a native element first. Standard 9a says each state attribute needs an ARIA attribute too.
+
+</Notes>

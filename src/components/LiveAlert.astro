@@ -1,0 +1,107 @@
+---
+/**
+ * A real tac-alert, styled by the alert.css shown on the alert walkthrough slide, so the room
+ * sees the attribute change the look. It steps through info, warning and
+ * error; with Reduce Motion on it holds still on error, the level the
+ * slide's code sets.
+ *
+ * Not role="alert": it is a demonstration, and must not interrupt a screen
+ * reader every few seconds.
+ */
+---
+
+<tac-alert alert-level="error" data-live-alert>
+  <svg viewBox="0 0 20 20" aria-hidden="true">
+    <circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+    <path d="M10 5.5v5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+    <circle cx="10" cy="14.25" r="1.1" fill="currentColor" />
+  </svg>
+  <tac-alert-body>
+    <p alert-heading><code>alert-level="<span data-level>error</span>"</code></p>
+  </tac-alert-body>
+</tac-alert>
+
+<style is:global>
+  @layer deck {
+    tac-alert {
+      /* Global tokens, as a TAC sub-theme would set them, from the deck's
+         palette. Each level clears 4.5:1 on its own tint, light and dark. */
+      --tac-color-background: var(--deck-paper);
+      --tac-color-info: #3d3db8;
+      --tac-color-warning: #8a5a00;
+      --tac-color-error: #c43d1f;
+      --tac-spacing: 0.25em;
+
+      /* The CSS on the slide, plus the warning level it trims. */
+      --tac-alert-level-color: var(--tac-color-info);
+      --tac-alert-background-color: color-mix(
+        in oklab,
+        var(--tac-alert-level-color) 10%,
+        var(--tac-color-background)
+      );
+      --tac-alert-gap: calc(var(--tac-spacing) * 3.5);
+
+      gap: var(--tac-alert-gap);
+      background-color: var(--tac-alert-background-color);
+
+      &[alert-level="warning"] {
+        --tac-alert-level-color: var(--tac-color-warning);
+      }
+      &[alert-level="error"] {
+        --tac-alert-level-color: var(--tac-color-error);
+      }
+
+      /* Deck framing. */
+      display: flex;
+      padding: 0.75em 1em;
+      border: var(--deck-line) solid var(--deck-ink);
+      border-radius: var(--deck-radius);
+      box-shadow: var(--deck-shadow);
+      color: var(--deck-ink);
+      transition:
+        background-color var(--deck-duration),
+        border-color var(--deck-duration);
+
+      align-items: center;
+
+      & > svg {
+        flex: none;
+        inline-size: 1.1em;
+        color: var(--tac-alert-level-color);
+        transition: color var(--deck-duration);
+      }
+    }
+
+    tac-alert-body {
+      display: grid;
+      gap: 0.2em;
+    }
+    tac-alert [alert-heading] {
+      font-size: 0.9em;
+      font-weight: 600;
+      color: var(--tac-alert-level-color);
+      transition: color var(--deck-duration);
+    }
+    deck-slide tac-alert [alert-heading] code {
+      padding: 0;
+      background: none;
+      color: inherit;
+    }
+  }
+</style>
+
+<script>
+  const alert = document.querySelector<HTMLElement>("[data-live-alert]");
+  const label = alert?.querySelector<HTMLElement>("[data-level]");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const levels = ["error", "info", "warning"];
+
+  if (alert && label && !still.matches) {
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % levels.length;
+      alert.setAttribute("alert-level", levels[i]);
+      label.textContent = levels[i];
+    }, 2200);
+  }
+</script>

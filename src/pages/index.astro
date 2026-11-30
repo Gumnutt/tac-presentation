@@ -1,0 +1,22 @@
+---
+/**
+ * The deck starts at /1/. Old links such as /#12 go to /12/, and a query
+ * string (for example ?presenter) is kept.
+ */
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <title>TAC: Tag, Attributes, Classes</title>
+    <script is:inline>
+      const n = parseInt(location.hash.slice(1), 10);
+      location.replace(`/${Number.isFinite(n) && n > 0 ? n : 1}/${location.search}`);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/1/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/1/">Start the deck</a></p>
+  </body>
+</html>

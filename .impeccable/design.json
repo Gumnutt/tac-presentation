@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T00:00:00Z",
+  "title": "Design System: TAC presentation",
+  "extensions": {
+    "colorMeta": {
+      "electric-blue": {
+        "role": "primary",
+        "displayName": "Electric Blue",
+        "canonical": "oklch(0.4 0.235 264)",
+        "tonalRamp": [
+          "oklch(0.15 0.08 264)",
+          "oklch(0.25 0.14 264)",
+          "oklch(0.35 0.19 264)",
+          "oklch(0.4 0.235 264)",
+          "oklch(0.58 0.19 264)",
+          "oklch(0.72 0.13 264)",
+          "oklch(0.85 0.07 264)",
+          "oklch(0.95 0.025 264)"
+        ]
+      },
+      "bubblegum-pink": {
+        "role": "primary",
+        "displayName": "Bubblegum Pink",
+        "canonical": "oklch(0.8 0.15 340)",
+        "tonalRamp": [
+          "oklch(0.15 0.06 340)",
+          "oklch(0.27 0.1 340)",
+          "oklch(0.4 0.14 340)",
+          "oklch(0.55 0.17 340)",
+          "oklch(0.68 0.18 340)",
+          "oklch(0.8 0.15 340)",
+          "oklch(0.88 0.1 340)",
+          "oklch(0.95 0.04 340)"
+        ]
+      },
+      "hot-magenta": {
+        "role": "secondary",
+        "displayName": "Hot Magenta",
+        "canonical": "oklch(0.52 0.225 340)",
+        "tonalRamp": [
+          "oklch(0.15 0.08 340)",
+          "oklch(0.26 0.13 340)",
+          "oklch(0.38 0.19 340)",
+          "oklch(0.52 0.225 340)",
+          "oklch(0.66 0.2 340)",
+          "oklch(0.77 0.14 340)",
+          "oklch(0.87 0.08 340)",
+          "oklch(0.95 0.03 340)"
+        ]
+      },
+      "sherbet-yellow": {
+        "role": "secondary",
+        "displayName": "Sherbet Yellow",
+        "canonical": "oklch(0.88 0.16 92)",
+        "tonalRamp": [
+          "oklch(0.15 0.04 90)",
+          "oklch(0.3 0.07 90)",
+          "oklch(0.45 0.1 90)",
+          "oklch(0.6 0.13 90)",
+          "oklch(0.75 0.16 90)",
+          "oklch(0.88 0.16 92)",
+          "oklch(0.92 0.11 90)",
+          "oklch(0.97 0.05 90)"
+        ]
+      },
+      "tomato-red": {
+        "role": "tertiary",
+        "displayName": "Tomato Red",
+        "canonical": "oklch(0.48 0.19 30)",
+        "tonalRamp": [
+          "oklch(0.15 0.06 30)",
+          "oklch(0.27 0.11 30)",
+          "oklch(0.4 0.17 30)",
+          "oklch(0.48 0.19 30)",
+          "oklch(0.67 0.18 30)",
+          "oklch(0.77 0.13 30)",
+          "oklch(0.87 0.07 30)",
+          "oklch(0.95 0.025 30)"
+        ]
+      },
+      "midnight-navy": {
+        "role": "neutral",
+        "displayName": "Midnight Navy",
+        "canonical": "oklch(0.23 0.07 270)",
+        "tonalRamp": [
+          "oklch(0.15 0.05 270)",
+          "oklch(0.23 0.07 270)",
+          "oklch(0.29 0.075 270)",
+          "oklch(0.4 0.07 270)",
+          "oklch(0.55 0.06 270)",
+          "oklch(0.7 0.045 270)",
+          "oklch(0.84 0.025 270)",
+          "oklch(0.95 0.01 270)"
+        ]
+      },
+      "butter-cream": {
+        "role": "neutral",
+        "displayName": "Butter Cream",
+        "canonical": "oklch(0.95 0.03 90)",
+        "tonalRamp": [
+          "oklch(0.2 0.01 90)",
+          "oklch(0.35 0.02 90)",
+          "oklch(0.5 0.03 90)",
+          "oklch(0.65 0.04 90)",
+          "oklch(0.78 0.045 88)",
+          "oklch(0.86 0.045 88)",
+          "oklch(0.91 0.045 88)",
+          "oklch(0.95 0.03 90)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "light-dark(oklch(0.95 0.03 90), oklch(0.23 0.07 270))"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card Surface",
+        "canonical": "light-dark(oklch(0.91 0.045 88), oklch(0.29 0.075 270))"
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "light-dark(oklch(0.23 0.07 270), oklch(0.95 0.03 90))"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "light-dark(oklch(0.45 0.05 270), oklch(0.78 0.04 270))"
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary (blue / pink)",
+        "canonical": "light-dark(oklch(0.4 0.235 264), oklch(0.8 0.15 340))"
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Accent (magenta / yellow)",
+        "canonical": "light-dark(oklch(0.52 0.225 340), oklch(0.88 0.16 92))"
+      },
+      "good": {
+        "role": "tertiary",
+        "displayName": "Good Green",
+        "canonical": "light-dark(oklch(0.48 0.13 150), oklch(0.82 0.15 150))"
+      },
+      "bad": {
+        "role": "tertiary",
+        "displayName": "Bad Red",
+        "canonical": "light-dark(oklch(0.48 0.19 30), oklch(0.75 0.17 30))"
+      }
+    },
+    "typographyMeta": {
+      "poster-title": {
+        "displayName": "Poster Title",
+        "purpose": "The one-word title on the blue title poster."
+      },
+      "poster-headline": {
+        "displayName": "Poster Headline",
+        "purpose": "Headings on poster slides; 2.8em for h1, 2em for h2, max 80% of the frame width."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "h1 on content slides."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "h2, the usual slide heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 card and column titles, in primary."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and list items on slides."
+      },
+      "body-card": {
+        "displayName": "Card Body",
+        "purpose": "Copy inside cards."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks; sm 0.62em (the floor), lg 0.8em."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 0.5rem 2rem oklch(0 0 0 / 0.25)",
+        "purpose": "Notes overlay only. Slides are flat by default."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration",
+        "value": "200ms",
+        "purpose": "Interface state changes; 0ms under reduced motion."
+      },
+      {
+        "name": "transition-duration",
+        "value": "420ms",
+        "purpose": "Slide-to-slide view transitions; 150ms cross-fade under reduced motion."
+      },
+      {
+        "name": "ease-slide",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Slide travel and heading morphs."
+      },
+      {
+        "name": "slide-travel",
+        "value": "translate 6% with fade",
+        "purpose": "The page slides 6% in the direction of travel."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "frame",
+        "value": "16:9 container, 1 unit = 1% of the frame",
+        "purpose": "Desktop and projector: everything scales with the largest 16:9 frame that fits."
+      },
+      {
+        "name": "page",
+        "value": "(orientation: portrait) and (max-width: 48rem), (max-height: 30rem)",
+        "purpose": "Phones: each slide becomes a scrolling page at 18px base with notes underneath."
+      }
+    ],
+    "radiusMeta": {
+      "chrome": "Presenter panels, help, messages and the slide nav.",
+      "chrome-inner": "Controls inside chrome.",
+      "inline": "Code chips, keys and link focus rings."
+    }
+  },
+  "components": [
+    {
+      "name": "Numbered Sticker",
+      "kind": "custom",
+      "refersTo": "sticker",
+      "description": "Numbered starburst in a poster pairing with a cream die-cut edge; one per slide, for a set (the three standards).",
+      "html": "<div class=\"ds-sticker\">1</div>",
+      "css": ".ds-sticker { position: relative; display: grid; place-items: center; width: 160px; aspect-ratio: 1; rotate: -8deg; color: oklch(0.8 0.15 340); font-family: Allo, system-ui, sans-serif; font-weight: 900; font-variation-settings: 'ROND' 100; font-size: 96px; line-height: 1; } .ds-sticker::before, .ds-sticker::after { content: ''; position: absolute; z-index: -1; -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0L56.7 20.8L71.7 5L68.7 26.5L89.1 18.8L77 37L98.7 38.9L80 50L98.7 61.1L77 63L89.1 81.2L68.7 73.5L71.7 95L56.7 79.2L50 100L43.3 79.2L28.3 95L31.3 73.5L10.9 81.2L23 63L1.3 61.1L20 50L1.3 38.9L23 37L10.9 18.8L31.3 26.5L28.3 5L43.3 20.8Z'/%3E%3C/svg%3E\") center / contain no-repeat; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0L56.7 20.8L71.7 5L68.7 26.5L89.1 18.8L77 37L98.7 38.9L80 50L98.7 61.1L77 63L89.1 81.2L68.7 73.5L71.7 95L56.7 79.2L50 100L43.3 79.2L28.3 95L31.3 73.5L10.9 81.2L23 63L1.3 61.1L20 50L1.3 38.9L23 37L10.9 18.8L31.3 26.5L28.3 5L43.3 20.8Z'/%3E%3C/svg%3E\") center / contain no-repeat; } .ds-sticker::before { inset: 0; background: oklch(0.95 0.03 90); } .ds-sticker::after { inset: 6%; background: oklch(0.4 0.235 264); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Soft, chunky, flat block for grouped points; the calm ground under posters.",
+      "html": "<div class=\"ds-card\"><h3>Plain CSS</h3><p>Cascade layers, custom properties, <code>light-dark()</code>. No preprocessor.</p></div>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 0.4em; padding: 0.9em 1.1em; border-radius: 1.2em; background: var(--deck-color-surface, oklch(0.91 0.045 88)); color: var(--deck-color-foreground, oklch(0.23 0.07 270)); font-family: Allo, system-ui, sans-serif; font-size: 22px; max-width: 18em; } .ds-card h3 { margin: 0; font-size: 1.05em; line-height: 1.1; letter-spacing: -0.02em; color: var(--deck-color-primary, oklch(0.4 0.235 264)); } .ds-card p { margin: 0; font-size: 0.8em; line-height: 1.35; } .ds-card code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.88em; padding: 0.05em 0.3em; border-radius: 0.3em; background: var(--deck-color-background, oklch(0.95 0.03 90)); }"
+    },
+    {
+      "name": "Bad Card",
+      "kind": "card",
+      "refersTo": "card-bad",
+      "description": "A pain point: the card tinted with the bad tone at 14%.",
+      "html": "<div class=\"ds-card-bad\"><h3>Class sprawl</h3><p>Variants, state and spacing all crammed into one attribute.</p></div>",
+      "css": ".ds-card-bad { display: flex; flex-direction: column; gap: 0.4em; padding: 0.9em 1.1em; border-radius: 1.2em; background: color-mix(in oklab, oklch(0.48 0.19 30) 14%, oklch(0.95 0.03 90)); color: oklch(0.23 0.07 270); font-family: Allo, system-ui, sans-serif; font-size: 22px; max-width: 18em; } .ds-card-bad h3 { margin: 0; font-size: 1.05em; line-height: 1.1; letter-spacing: -0.02em; color: oklch(0.48 0.19 30); } .ds-card-bad p { margin: 0; font-size: 0.8em; line-height: 1.35; }"
+    },
+    {
+      "name": "Good Card",
+      "kind": "card",
+      "refersTo": "card-good",
+      "description": "A benefit: the card tinted with the good tone at 14%.",
+      "html": "<div class=\"ds-card-good\"><h3>Override, don't fork</h3><p>A sub-theme inherits everything and changes tokens.</p></div>",
+      "css": ".ds-card-good { display: flex; flex-direction: column; gap: 0.4em; padding: 0.9em 1.1em; border-radius: 1.2em; background: color-mix(in oklab, oklch(0.48 0.13 150) 14%, oklch(0.95 0.03 90)); color: oklch(0.23 0.07 270); font-family: Allo, system-ui, sans-serif; font-size: 22px; max-width: 18em; } .ds-card-good h3 { margin: 0; font-size: 1.05em; line-height: 1.1; letter-spacing: -0.02em; color: oklch(0.48 0.13 150); } .ds-card-good p { margin: 0; font-size: 0.8em; line-height: 1.35; }"
+    },
+    {
+      "name": "Code Block with Title",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Code in a hairline frame with an optional mono title bar.",
+      "html": "<div class=\"ds-code\"><div class=\"ds-code-title\">components/alert/alert.css</div><pre><code><span style=\"color:#b40290\">tac-alert</span> {\n  <span style=\"color:#625e83\">/* One colour drives the rest */</span>\n  <span style=\"color:#b40290\">&amp;</span>[<span style=\"color:#0028c3\">alert-level</span>=<span style=\"color:#85581b\">\"error\"</span>] {\n    <span style=\"color:#1b683e\">--tac-alert-level-color</span>: <span style=\"color:#b01003\">var</span>(<span style=\"color:#1b683e\">--tac-color-error</span>);\n  }\n}</code></pre></div>",
+      "css": ".ds-code { display: flex; flex-direction: column; border: 1px solid color-mix(in oklab, oklch(0.23 0.07 270) 18%, transparent); border-radius: 0.6em; overflow: hidden; font-size: 22px; max-width: 26em; } .ds-code-title { padding: 0.35em 0.9em; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.62em; color: oklch(0.45 0.05 270); background: oklch(0.91 0.045 88); border-bottom: 1px solid color-mix(in oklab, oklch(0.23 0.07 270) 18%, transparent); } .ds-code pre { margin: 0; padding: 0.7em 0.9em; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66em; line-height: 1.5; background: #fdfaf1; color: #11193d; overflow: auto; }"
+    },
+    {
+      "name": "Poster Slide",
+      "kind": "custom",
+      "refersTo": "poster-blue",
+      "description": "Signature poster: full-bleed tone, its fixed ink, round 900 Allo, one sparkle top right, cropped starburst bottom right.",
+      "html": "<div class=\"ds-poster\"><h1>TAC</h1><span class=\"ds-sparkle\"></span><span class=\"ds-burst\"></span></div>",
+      "css": ".ds-poster { position: relative; overflow: hidden; aspect-ratio: 16 / 9; width: 480px; padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; gap: 8px; background: oklch(0.4 0.235 264); color: oklch(0.8 0.15 340); border-radius: 8px; } .ds-poster h1 { position: relative; z-index: 1; margin: 0; font-family: Allo, system-ui, sans-serif; font-weight: 900; font-variation-settings: 'ROND' 100; font-size: 96px; line-height: 0.85; letter-spacing: -0.02em; } .ds-sparkle { position: absolute; top: 26px; right: 22px; width: 29px; aspect-ratio: 1; background: oklch(0.8 0.15 340); -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z'/%3E%3C/svg%3E\") center / contain no-repeat; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z'/%3E%3C/svg%3E\") center / contain no-repeat; } .ds-burst { position: absolute; right: -58px; bottom: -82px; width: 200px; aspect-ratio: 1; background: color-mix(in oklab, oklch(0.4 0.235 264), black 15%); -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0L56.7 20.8L71.7 5L68.7 26.5L89.1 18.8L77 37L98.7 38.9L80 50L98.7 61.1L77 63L89.1 81.2L68.7 73.5L71.7 95L56.7 79.2L50 100L43.3 79.2L28.3 95L31.3 73.5L10.9 81.2L23 63L1.3 61.1L20 50L1.3 38.9L23 37L10.9 18.8L31.3 26.5L28.3 5L43.3 20.8Z'/%3E%3C/svg%3E\") center / contain no-repeat; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 0L56.7 20.8L71.7 5L68.7 26.5L89.1 18.8L77 37L98.7 38.9L80 50L98.7 61.1L77 63L89.1 81.2L68.7 73.5L71.7 95L56.7 79.2L50 100L43.3 79.2L28.3 95L31.3 73.5L10.9 81.2L23 63L1.3 61.1L20 50L1.3 38.9L23 37L10.9 18.8L31.3 26.5L28.3 5L43.3 20.8Z'/%3E%3C/svg%3E\") center / contain no-repeat; }"
+    },
+    {
+      "name": "Presenter Button",
+      "kind": "button",
+      "refersTo": "presenter-button",
+      "description": "The only button in the deck: presenter chrome, inheriting mono type.",
+      "html": "<button type=\"button\" class=\"ds-btn\">Reset timer</button>",
+      "css": ".ds-btn { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 17px; padding: 0.2em 0.6em; border-radius: 0.4em; border: 1px solid color-mix(in oklab, oklch(0.23 0.07 270) 18%, transparent); background: oklch(0.91 0.045 88); color: oklch(0.23 0.07 270); cursor: pointer; transition: background 200ms; } .ds-btn:hover { background: oklch(0.87 0.05 88); } .ds-btn:focus-visible { outline: 2px solid oklch(0.4 0.235 264); outline-offset: 2px; } .ds-btn:active { background: oklch(0.84 0.055 88); }"
+    },
+    {
+      "name": "Progress Bar",
+      "kind": "nav",
+      "refersTo": "progress-bar",
+      "description": "4px bar at the window's bottom edge; fill takes the most recent poster's colour.",
+      "html": "<div class=\"ds-progress\"><span style=\"width: 40%\"></span></div>",
+      "css": ".ds-progress { width: 320px; height: 4px; background: color-mix(in oklab, oklch(0.23 0.07 270) 18%, transparent); } .ds-progress span { display: block; height: 100%; background: oklch(0.52 0.225 340); transition: width 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }"
+    },
+    {
+      "name": "Slide Nav",
+      "kind": "nav",
+      "refersTo": "slide-nav",
+      "description": "Previous, position, next. Fades in with mouse movement; a bottom bar on phones.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Slides\"><a href=\"#\" aria-label=\"Previous slide\"><svg viewBox=\"0 0 20 20\" style=\"scale:-1 1\"><path d=\"M4 10h11M11 5.5 15.5 10 11 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a><span class=\"ds-nav-pos\">3 / 16</span><a href=\"#\" aria-label=\"Next slide\"><svg viewBox=\"0 0 20 20\"><path d=\"M4 10h11M11 5.5 15.5 10 11 14.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem; border-radius: 0.75rem; background: oklch(0.29 0.075 270); border: 1px solid color-mix(in oklab, oklch(0.95 0.03 90) 18%, transparent); color: oklch(0.95 0.03 90); font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.875rem; } .ds-nav a { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; color: inherit; } .ds-nav a:hover { background: color-mix(in oklab, oklch(0.29 0.075 270), oklch(0.95 0.03 90) 10%); } .ds-nav a:focus-visible { outline: 2px solid oklch(0.8 0.15 340); outline-offset: 1px; } .ds-nav svg { width: 1.25rem; } .ds-nav-pos { padding-inline: 0.5rem; color: oklch(0.78 0.04 270); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sticker Sheet",
+    "overview": "The deck is a clean page with stickers on it. Starbursts, flowers, sparkles and rings sit around the edges of every slide, cropped by the window and tinted so they never fight the text. Poster slides turn the whole sheet into one big sticker: a full-bleed colour, chunky rounded Allo type in a second colour, one sparkle in the corner and a starburst bleeding off the bottom right. Content slides calm right down: cream or navy ground, soft flat cards, real code.\n\nThe mood is playful, confident and warm. It is fun without being childish, and it earns its confidence by showing real code at a readable size. The decoration is generous but disciplined: it lives behind and beside the content, never on top of it. The deck must never drift towards a corporate template, stock imagery or grey enterprise SaaS.\n\nEverything is sized in units of a centred 16:9 frame, so a slide looks the same on a laptop, a projector and a video recording. Built with custom tags and attributes (`deck-card tone=\"bad\"`), plain CSS in cascade layers and `light-dark()`, the deck is itself a TAC demo.",
+    "keyCharacteristics": [
+      "Two registers: loud full-bleed posters punctuate quiet, readable content slides.",
+      "Seven saturated base colours, each poster a fixed two-colour pairing.",
+      "Sticker shapes (burst, flower, sparkle, ring) as cropped background masks.",
+      "One rounded variable typeface (Allo) for everything except code.",
+      "Flat by default: depth comes from tinted surfaces, not shadows.",
+      "All dimensions scale with the 16:9 frame; nothing is sized in fixed pixels on a slide.",
+      "Light and dark themes for content slides; posters look the same in both.",
+      "Headings lead every slide on their own: no label above them."
+    ],
+    "rules": [
+      {
+        "name": "The Fixed Pairing Rule",
+        "body": "A poster tone is always its pair: blue with pink, magenta with cream, red with yellow, navy with yellow. Never mix inks across pairs, and never change them by theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cards Carry Copy Rule",
+        "body": "Every poster pairing passes AA for small type (blue/pink 5.0:1, magenta/cream 5.4:1, red/yellow 5.0:1, navy/yellow 11.9:1), but a washed-out projector can pull the first three towards 4:1. Body copy on a poster sits on a card in the calm content colours; only headings and short muted lines use the poster ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The sRGB Rule",
+        "body": "Every palette colour stays inside sRGB, so a projector shows what the laptop shows instead of clipping it. Check a new colour's gamut before checking its contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Soft Sticker Rule",
+        "body": "On content slides, sticker shapes are the base colour mixed at 22% into the page background (44% for small accent shapes), so text keeps its contrast. Small sparkles far from text may go brighter (yellow at 70%).",
+        "section": "colors"
+      },
+      {
+        "name": "The Round Is Loud Rule",
+        "body": "Weight 900 with `ROND` 100 belongs to poster headings and the numbers on stickers only. Content slide headings stay at the default weight with normal roundness, so the posters keep their punch.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Means Machine Rule",
+        "body": "Geist Mono is for code. Never set prose, labels or headings in it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Frame Unit Rule",
+        "body": "Size anything on a slide in `em` or frame units, never `px` or viewport units. Fixed pixels are only for chrome (the 4px progress bar, presenter overlays).",
+        "section": "layout"
+      },
+      {
+        "name": "The Tint Before Shadow Rule",
+        "body": "Before reaching for a shadow, step the surface tint. A card is `surface` on the page; a toned card is its colour at 14% in the page background.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Behind Not On Rule",
+        "body": "Stickers sit behind the content layer and around its edges. They never overlap text at full strength and never carry meaning.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Sparkle Rule",
+        "body": "Each poster has exactly one sparkle, top right, in the poster ink.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Code Floor Rule",
+        "body": "No code on a slide goes below 0.62em. Code is the evidence: when a snippet does not fit, trim it rather than shrink it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Even Lines Rule",
+        "body": "Headings use `text-wrap: balance`; paragraphs, list items and muted lines use `text-wrap: pretty`, so no slide ends a line on one orphaned word.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lead-in Rule",
+        "body": "A bullet's opening phrase is `<b>`: bold, in the text colour. Pink `<strong>` is for real emphasis inside a sentence, and stays rare enough to stand out.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep body copy on posters inside cards; poster ink is for headings and short muted lines.",
+      "Do keep every new colour inside sRGB, and check poster pairings clear 4.5:1.",
+      "Do use a poster tone only with its fixed pairing: blue/pink, magenta/cream, red/yellow, navy/yellow.",
+      "Do size slide content in `em` or frame units so it scales with the 16:9 frame.",
+      "Do tint sticker shapes into the background (22% on content slides) and keep them behind and around the content.",
+      "Do step the surface tint before adding a shadow.",
+      "Do keep exactly one named heading per slide so the view transition runs.",
+      "Do express new variants as attributes on custom tags (`tone=\"good\"`, `size=\"lg\"`), not classes.",
+      "Do trim a code snippet to fit at 0.62em or larger, rather than shrinking it."
+    ],
+    "donts": [
+      "Don't drift towards a corporate template, stock imagery or grey enterprise SaaS.",
+      "Don't use weight 900 or `ROND` 100 outside poster headings and sticker numbers.",
+      "Don't set prose or headings in Geist Mono.",
+      "Don't let stickers overlap text at full strength, or add a second sparkle to a poster.",
+      "Don't change poster colours between light and dark themes.",
+      "Don't size anything on a slide in `px` or viewport units.",
+      "Don't bring in a stock code theme; extend `src/lib/code-themes.mjs` from the palette instead.",
+      "Don't put more than one sticker on a slide, or let it cover text.",
+      "Don't put a label, kicker or eyebrow above a heading. The heading carries the slide; a section signpost belongs in the heading's own words or nowhere."
+    ]
+  }
+}

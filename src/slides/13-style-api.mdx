@@ -1,0 +1,58 @@
+---
+minutes: 2.5
+label: "Style API: tokens and layers"
+---
+
+## One token to *rule them all*
+
+<deck-columns middle wide="start">
+
+<CodeBlock title="components/alert/alert.css (trimmed)" size="sm">
+
+```css
+tac-alert {
+  /* Component token, defaults to a global */
+  --tac-alert-level-color: var(--tac-color-info);
+  --tac-alert-background-color: color-mix(
+    in oklab,
+    var(--tac-alert-level-color) 10%,
+    var(--tac-color-background)
+  );
+  background-color: var(--tac-alert-background-color);
+
+  /* The attribute picks the global */
+  &[alert-level="error"] {
+    --tac-alert-level-color: var(--tac-color-error);
+  }
+}
+```
+
+</CodeBlock>
+
+<deck-stack>
+
+<LiveAlert />
+
+- <b>Global</b> tokens on `:root`. The design system.
+- <b>Component</b> tokens on the tag.
+- <b>Attributes</b> pick which global to use.
+- Your sub-theme sets globals in `@layer overrides`.
+
+</deck-stack>
+
+</deck-columns>
+
+<deck-muted>Re-brand a site? Change the globals. Touch zero components.</deck-muted>
+
+<Notes>
+
+- Slow down here. This slide is the whole style API.
+- This is `alert.css`, trimmed. The alert is live. This CSS styles it. It cycles info, warning, error, and only the attribute changes.
+- Three layers of tokens. Global tokens like `--tac-color-error` sit on `:root`. The component token points at one of them. The attribute decides which one.
+- Point at the variant block. That is the entire variant system. Really.
+- `color-mix()` tints the surface, border and text from that one token. Every level meets WCAG AA, in light and dark.
+- The theme uses cascade layers: reset, base, components, preferences, overrides. Your sub-theme goes in `overrides`. It beats everything, with no `!important`.
+- Yes, tokens say `color`. Blame CSS.
+- Segue: "Let's change the globals, live."
+
+</Notes>

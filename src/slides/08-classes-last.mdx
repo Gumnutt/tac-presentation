@@ -1,0 +1,46 @@
+---
+minutes: 1.5
+label: "Standard 3: Classes last"
+---
+
+## Classes last: *the escape hatch*
+
+<Badge ring="Standard 3 · Standard 3 · ">3</Badge>
+
+<deck-columns>
+
+<deck-card tone="bad">
+
+### Not this
+
+- `<div class="alert">`
+- `class="alert--error"`
+- `.mar-r-sm`
+- `color: #0066cc`
+
+</deck-card>
+
+<deck-card tone="good">
+
+### This
+
+- `<tac-alert>`
+- `alert-level="error"`
+- `gap="sm"`
+- `var(--tac-color-primary)`
+
+</deck-card>
+
+</deck-columns>
+
+<deck-muted>Need a class anyway? Tokens only. No hard-coded values.</deck-muted>
+
+<Notes>
+
+- Straight from the anti-patterns table in `STYLE-GUIDE.md`.
+- `.card.card--elevated.card--dark` becomes `tac-card[elevated][theme="dark"]`.
+- Tailwind or BEM from another project? Convert it to tags and attributes.
+- Classes are not banned. They are the escape hatch for what a tag or attribute cannot say.
+- That is the whole method. Three rules. Next: what about behaviour?
+
+</Notes>

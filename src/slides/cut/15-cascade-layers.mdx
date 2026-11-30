@@ -1,0 +1,43 @@
+---
+minutes: 1
+label: "Style API: cascade layers"
+---
+
+## Just like ogres, *we have layers.*
+
+<CodeBlock size="lg">
+
+```css
+@layer reset, base, components, preferences, overrides;
+```
+
+</CodeBlock>
+
+<deck-columns middle wide="end">
+
+Your sub-theme goes in <b>`overrides`</b>. Beats everything. No `!important`.
+
+<CodeBlock title="A whole re-skin" size="sm">
+
+```css
+/* my_theme/css/tokens.css */
+@layer overrides {
+  :root {
+    --tac-color-primary-light-base: oklch(0.45 0.15 260);
+    --tac-color-primary-dark-base: oklch(0.8 0.1 260);
+    --tac-font-sans: "Inter", sans-serif;
+  }
+}
+```
+
+</CodeBlock>
+
+</deck-columns>
+
+<Notes>
+
+- `preferences` holds reduced motion and friends. It beats components.
+- Layer order beats specificity. One class in `overrides` beats a deep selector in `components`.
+- Segue: "Let's do exactly that, live."
+
+</Notes>

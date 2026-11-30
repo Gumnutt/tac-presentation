@@ -1,0 +1,43 @@
+---
+minutes: 1
+label: "Drupal: where each idea lives"
+---
+
+## Where each idea lives in Drupal
+
+<deck-columns count="3">
+
+<deck-card>
+
+### Tag → a component
+
+One SDC folder per tag. Twig, CSS, schema, optional JS.
+
+</deck-card>
+
+<deck-card>
+
+### Attributes → its props
+
+Declared as props in `.component.yml`.
+
+</deck-card>
+
+<deck-card>
+
+### Values → tokens
+
+Every value is a token. Sub-themes change tokens, never components.
+
+</deck-card>
+
+</deck-columns>
+
+<Notes>
+
+- The bridge: every idea from the first half has a home in Drupal.
+- Tokens use the `--tac-*` prefix. Theme settings change tokens too.
+- Attributes are the public API. The schema makes that explicit.
+- Next: what the theme adds. First the standards, then the style API.
+
+</Notes>

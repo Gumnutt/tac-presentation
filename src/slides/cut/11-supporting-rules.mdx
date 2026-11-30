@@ -1,0 +1,21 @@
+---
+minutes: 1.5
+label: "Standards 4 to 9"
+---
+
+## The rules of *TAC club*
+
+- <b>Tokens, always.</b> Every value is a `--tac-*` property.
+- <b>CSS before JS.</b> JS goes through `ComponentType`.
+- <b>Scope native tags</b> under yours. Or restyle the admin UI too.
+- <b>Standard 9:</b> motion and focus from tokens. Never fight zoom.
+
+<Notes>
+
+- JS goes through `ComponentType`, in `lib/component.js`. It handles Drupal behaviours, `once()` and AJAX.
+- JS toggles an attribute. CSS does the rest. No inline styles.
+- Keep selectors flat and anchored on the tag.
+- Unscoped native tag styles leak into the admin UI.
+- Standard 9 covers four gaps the other eight leave open. Tab through, Reduce Motion, 400% zoom.
+
+</Notes>

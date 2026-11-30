@@ -1,0 +1,55 @@
+---
+minutes: 1
+label: "You don't need Sass"
+---
+
+## You don't need *Sass anymore.*
+
+<deck-columns>
+
+<deck-card tone="good">
+
+### `$variables`
+
+Custom properties. Typed, with `@property`.
+
+</deck-card>
+
+<deck-card tone="good">
+
+### `&:hover`
+
+Native nesting. No `&__element`. You won't miss it.
+
+</deck-card>
+
+<deck-card tone="good">
+
+### `darken()`
+
+`color-mix()`. `light-dark()` for dark mode.
+
+</deck-card>
+
+<deck-card tone="good">
+
+### `math.div()`
+
+`calc()`, `clamp()`, `round()`.
+
+</deck-card>
+
+</deck-columns>
+
+<deck-muted>No build step. In every current browser.</deck-muted>
+
+<Notes>
+
+- Sass was the first tool most of us added. Most of its reasons are now in the browser.
+- Native nesting has one gap. It cannot join strings, so `&__element` fails. With tags and attributes, you never need BEM suffixes.
+- Custom properties do more than Sass variables. They change at runtime and they cascade.
+- Every feature on this slide works in current Chrome, Edge, Firefox and Safari.
+- Sass mixins have no full native match yet. You need them less when tokens do the work.
+- So the question is not which tool to add. It is how to use what the browser already ships.
+
+</Notes>

@@ -1,0 +1,82 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Periwinkle Print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Figtree:wght@500;700&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--peri:#4b4bc8;--deep:#3a3aa6;--ink:#141235;--yel:#ffd23f;--coral:#ff6b4a;--cream:#fff4dc;--paper:#fff9ec;--red:#e8401c;--pink:#f9cfd6}
+body{margin:0;background:#222;display:grid;gap:40px;padding:40px;justify-content:center}
+.f{position:relative;width:1440px;height:810px;overflow:hidden;background:var(--peri);color:var(--cream);font-family:Figtree,sans-serif}
+.f::after{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:multiply;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.spark{position:absolute;fill:var(--yel);stroke:var(--ink);stroke-width:4}
+.ghost{position:absolute;right:-30px;top:-70px;font-family:Anton;font-size:600px;line-height:.8;color:var(--deep)}
+.top{position:absolute;top:40px;left:72px;right:72px;display:flex;justify-content:space-between;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+.top b{color:var(--yel)}
+.anton{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:.92;margin:0}
+.extrude{font-family:"Bowlby One";font-weight:400;color:var(--yel);-webkit-text-stroke:3px var(--ink);text-shadow:3px 3px 0 var(--coral),6px 6px 0 var(--coral),9px 9px 0 var(--ink)}
+.pill{font-family:"Geist Mono";background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:999px;padding:14px 26px;box-shadow:7px 7px 0 var(--ink);display:inline-block}
+.pill b{color:#c43d1f;font-weight:400}
+.badge text{font:700 17px Figtree;letter-spacing:.2em;fill:var(--cream)}
+.card{background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:18px;padding:26px 30px;box-shadow:8px 8px 0 var(--ink)}
+.card h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:44px;margin:0 0 14px}
+.card.bad{background:var(--coral)} .card.good{background:var(--yel)}
+.ruled{display:grid;border-left:3px solid var(--ink);border-top:3px solid var(--ink)}
+.ruled span{padding:12px 18px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);font-family:"Geist Mono";font-size:24px}
+.lbl{position:absolute;left:0;top:-34px;font:700 16px Figtree;letter-spacing:.1em;color:#aaa;text-transform:uppercase}
+.wrap{position:relative}
+</style></head><body>
+
+<div class="wrap"><span class="lbl">Title slide</span><div class="f">
+<div class="ghost">TAC</div>
+<div class="top"><span>Tag, Attributes, Classes · <b>Drupal SDC</b></span><span>Brynn Briedis · Pragma</span></div>
+<h1 class="anton" style="position:absolute;left:72px;top:140px;font-size:124px"><span style="color:var(--yel)">Tag first.</span><br><span style="color:var(--coral)">Attributes next.</span><br>Classes if you must.</h1>
+<div style="position:absolute;left:72px;top:600px"><span class="pill" style="font-size:28px">composer require 'drupal/tac:^1.0@beta'</span></div>
+<svg class="badge" style="position:absolute;right:90px;top:500px;width:250px" viewBox="0 0 280 280" aria-hidden="true"><defs><path id="r1" d="M140 140 m-100 0 a100 100 0 1 1 200 0 a100 100 0 1 1 -200 0"/></defs><circle cx="140" cy="140" r="132" fill="#ff6b4a" stroke="#141235" stroke-width="6"/><text><textPath href="#r1">METHODOLOGY BY JORDAN BRENNAN · </textPath></text><circle cx="140" cy="140" r="46" fill="#ffd23f" stroke="#141235" stroke-width="6"/></svg>
+<span class="spark" style="right:120px;top:330px;width:70px"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z"/></svg></span>
+</div></div>
+
+<div class="wrap"><span class="lbl">Content slide (Classes last)</span><div class="f">
+<h2 class="anton" style="position:absolute;left:72px;top:60px;font-size:84px">Classes last: <span style="color:var(--yel)">the escape hatch</span></h2>
+<svg class="badge" style="position:absolute;right:70px;top:30px;width:170px" viewBox="0 0 280 280" aria-hidden="true"><defs><path id="r2" d="M140 140 m-100 0 a100 100 0 1 1 200 0 a100 100 0 1 1 -200 0"/></defs><circle cx="140" cy="140" r="132" fill="#ffd23f" stroke="#141235" stroke-width="7"/><text style="fill:#141235"><textPath href="#r2">STANDARD · STANDARD · STANDARD · </textPath></text><text x="140" y="178" text-anchor="middle" style="font:400 110px Anton;fill:#141235;letter-spacing:0">3</text></svg>
+<div style="position:absolute;left:72px;right:72px;top:250px;display:grid;grid-template-columns:1fr 1fr;gap:48px">
+<div class="card bad"><h3>Not this</h3><div class="ruled" style="grid-template-columns:1fr"><span>&lt;div class="alert"&gt;</span><span>class="alert--error"</span><span>.mar-r-sm</span><span>color: #0066cc</span></div></div>
+<div class="card good"><h3>This</h3><div class="ruled" style="grid-template-columns:1fr"><span>&lt;tac-alert&gt;</span><span>alert-level="error"</span><span>gap="sm"</span><span>var(--tac-color-primary)</span></div></div>
+</div>
+<p style="position:absolute;left:72px;bottom:28px;margin:0;font-size:26px;font-weight:700">Need a class anyway? Tokens only. No hard-coded values.</p>
+</div></div>
+
+<div class="wrap"><span class="lbl">Statement poster (Retro Print sheet)</span><div class="f" style="background:var(--yel)">
+<div style="position:absolute;inset:26px 36px;background:var(--paper);border:4px solid var(--ink)"></div>
+<div style="position:absolute;inset:26px 36px;overflow:hidden">
+<div style="position:absolute;right:36px;top:36px;width:210px;height:210px;background:conic-gradient(var(--pink) 25%,var(--paper) 0 50%,var(--pink) 0 75%,var(--paper) 0) 0 0/52.5px 52.5px;border:3px solid var(--ink)"></div>
+<h2 class="extrude" style="position:absolute;left:56px;top:70px;margin:0;font-size:100px;line-height:1">THE WEB<br>PLATFORM IS THE<br>FRAMEWORK.</h2>
+<span style="position:absolute;left:36px;top:58px;width:470px;height:128px;border:3px solid var(--red);border-radius:50%;transform:rotate(-5deg)"></span>
+<div class="ruled" style="position:absolute;left:56px;right:56px;bottom:56px;grid-template-columns:repeat(3,1fr);color:var(--ink)">
+<span style="font-family:Figtree;font-size:26px"><b style="font-family:Anton;font-weight:400;font-size:34px;display:block;text-transform:uppercase;color:var(--red)">Plain CSS</b>Layers, custom properties, <code style="font-family:'Geist Mono'">light-dark()</code>.</span>
+<span style="font-family:Figtree;font-size:26px"><b style="font-family:Anton;font-weight:400;font-size:34px;display:block;text-transform:uppercase;color:var(--red)">No build step</b>You edit it. The browser loads it.</span>
+<span style="font-family:Figtree;font-size:26px"><b style="font-family:Anton;font-weight:400;font-size:34px;display:block;text-transform:uppercase;color:var(--red)">Drupal native</b>Single Directory Components.</span>
+</div></div>
+<span class="spark" style="right:90px;top:360px;width:56px"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z"/></svg></span>
+</div></div>
+
+<div class="wrap"><span class="lbl">Code slide (One token to rule them all)</span><div class="f">
+<h2 class="anton" style="position:absolute;left:72px;top:50px;font-size:84px">One token to <span style="color:var(--yel)">rule them all</span></h2>
+<div class="card" style="position:absolute;left:72px;top:190px;width:760px;padding:0;overflow:hidden"><div style="background:var(--ink);color:var(--cream);padding:10px 22px;font:700 16px Figtree;letter-spacing:.08em;text-transform:uppercase">components/alert/alert.css</div>
+<pre style="margin:0;padding:22px 26px;font:22px/1.5 'Geist Mono';color:var(--ink)">tac-alert {
+  <span style="color:#6b6b80">/* One colour drives the rest */</span>
+  <span style="color:#3a3aa6">--tac-alert-level-color</span>: var(--tac-color-info);
+  background-color: <span style="color:#c43d1f">color-mix</span>(in oklab,
+    var(--tac-alert-level-color) 10%,
+    var(--tac-color-background));
+
+  &amp;[<span style="color:#b0640b">alert-level</span>=<span style="color:#1f7a4a">"error"</span>] {
+    <span style="color:#3a3aa6">--tac-alert-level-color</span>: var(--tac-color-error);
+  }
+}</pre></div>
+<div style="position:absolute;left:880px;right:72px;top:200px;display:grid;gap:22px;font-size:28px;font-weight:500">
+<p style="margin:0">Each variant sets <b style="color:var(--yel)">one</b> token.</p>
+<p style="margin:0"><code style="font-family:'Geist Mono'">color-mix()</code> tints surface, border and text.</p>
+<p style="margin:0"><b style="color:var(--yel)">WCAG AA</b> at every level.</p>
+<p style="margin:0">Change <code style="font-family:'Geist Mono'">--tac-color-error</code> once. Every error alert follows.</p>
+</div>
+<span class="spark" style="left:860px;top:640px;width:48px"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z"/></svg></span>
+</div></div>
+</body></html>

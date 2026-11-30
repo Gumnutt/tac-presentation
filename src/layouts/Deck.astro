@@ -1,0 +1,1087 @@
+---
+import { slideUrl } from "../lib/slides";
+
+interface Props {
+  title: string;
+  /** This slide's number, from 1. */
+  position: number;
+  total: number;
+  /** The most recent poster colour, which the progress bar takes. */
+  sectionTone?: string;
+  /** Slide chrome: presenter panel, progress bar and nav. Off for pages
+      that are not slides, such as the 404. */
+  chrome?: boolean;
+}
+const { title, position, total, sectionTone, chrome = true } = Astro.props;
+const neighbours = [position - 1, position + 1].filter((n) => n >= 1 && n <= total);
+
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Runs before first paint, so a new page arrives in the right state. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const read = (key) => { try { return sessionStorage.getItem(key); } catch { return null; } };
+        const theme = read("deck-theme");
+        if (theme) root.setAttribute("theme", theme);
+        if (read("deck-notes")) root.setAttribute("deck-notes", "");
+        if (new URLSearchParams(location.search).has("presenter")) root.setAttribute("deck-presenter", "");
+        // Keep the slide nav showing across a click on it: the mouse was
+        // moving a moment ago on the last page.
+        if (Date.now() - Number(read("deck-pointer")) < 3000) root.setAttribute("deck-pointer", "");
+
+        // Which way to slide: compare slide numbers in the from and to URLs.
+        const number = (url) => parseInt(new URL(url).pathname.split("/")[1], 10);
+        addEventListener("pagereveal", () => {
+          const activation = window.navigation?.activation;
+          let direction = read("deck-direction");
+          if (activation?.from?.url && activation.entry?.url) {
+            direction = number(activation.entry.url) < number(activation.from.url) ? "back" : "forward";
+          }
+          root.setAttribute("deck-direction", direction ?? "forward");
+          try { sessionStorage.removeItem("deck-direction"); } catch {}
+        });
+      })();
+    </script>
+    {neighbours.map((n) => <link rel="prefetch" href={slideUrl(n)} />)}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@500;600;700;800&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <deck-stage position={position} total={total}>
+      <slot />
+    </deck-stage>
+
+    {chrome && <Fragment>
+    <deck-presenter>
+      <deck-presenter-meta>
+        <span data-position></span>
+        <span data-label></span>
+        <span data-budget></span>
+        <span data-timer>00:00</span>
+        <button type="button" data-timer-reset>Reset timer</button>
+      </deck-presenter-meta>
+      <deck-presenter-notes data-notes></deck-presenter-notes>
+    </deck-presenter>
+
+    <deck-progress aria-hidden="true" style={`--deck-progress: ${(position / total) * 100}%`}><span></span></deck-progress>
+
+    <!-- Plain links, so the deck moves without a keyboard or JavaScript.
+         On a desktop it shows when the mouse moves; on a phone it is a
+         bar along the bottom. -->
+    <deck-nav role="navigation" aria-label="Slides">
+      {position > 1
+        ? <a href={slideUrl(position - 1)} rel="prev" aria-label="Previous slide"><svg viewBox="0 0 20 20" aria-hidden="true" style="scale: -1 1"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        : <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" style="scale: -1 1"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}
+      <deck-nav-position>{position} / {total}</deck-nav-position>
+      {position < total
+        ? <a href={slideUrl(position + 1)} rel="next" aria-label="Next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+        : <span aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}
+    </deck-nav>
+    </Fragment>}
+
+    <deck-help hidden role="region" aria-label="Keyboard shortcuts" tabindex="-1">
+      <p><kbd>→</kbd> <kbd>Space</kbd> next · <kbd>←</kbd> previous · <kbd>Home</kbd>/<kbd>End</kbd> first/last</p>
+      <p><kbd>P</kbd> presenter window · <kbd>N</kbd> notes · <kbd>T</kbd> theme · <kbd>?</kbd> or <kbd>Esc</kbd> close this help</p>
+      <p>Full screen: <kbd>⌃</kbd><kbd>⌘</kbd><kbd>F</kbd> (Mac) or <kbd>F11</kbd>. It stays on between slides.</p>
+    </deck-help>
+
+    <!-- Short messages, such as a blocked presenter window. -->
+    <deck-toast role="status" aria-live="polite"></deck-toast>
+  </body>
+</html>
+
+<style is:global>
+  @layer reset, base, deck, overrides;
+
+  /* Animate navigations between slide pages. Browsers without
+     cross-document View Transitions just load the next page. */
+  @view-transition { navigation: auto; }
+
+  @layer reset {
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    [hidden] { display: none !important; }
+  }
+
+  @layer base {
+    :root {
+      /* One look, presented on periwinkle. The theme key (T) is kept for
+         the presenter, but the deck has no separate dark palette. */
+      color-scheme: light;
+
+      /* Palette: "Periwinkle Print". Contrast on periwinkle: cream 7.4:1,
+         yellow 5.9:1, soft periwinkle 4.9:1, coral 3.2:1 (display type
+         only). Ink on cream, yellow or coral clears 7:1. */
+      --deck-peri: #3d3db8;
+      --deck-peri-deep: #34349f;
+      --deck-peri-soft: #c9c9f2;
+      --deck-ink: #141235;
+      --deck-yellow: #ffd23f;
+      --deck-coral: #ff7a5c;
+      --deck-cream: #fff4dc;
+      --deck-paper: #fff9ec;
+      --deck-red: #c43d1f;
+      --deck-pink: #f9cfd6;
+
+      /* A four-point sparkle, yellow with an ink edge. */
+      --deck-sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 108 108'%3E%3Cpath d='M50 0C54 36 64 46 100 50C64 54 54 64 50 100C46 64 36 54 0 50C36 46 46 36 50 0Z' fill='%23ffd23f' stroke='%23141235' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E");
+      /* Print grain over the periwinkle ground. */
+      --deck-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+
+      --deck-color-background: var(--deck-peri);
+      --deck-color-foreground: var(--deck-cream);
+      --deck-color-surface: var(--deck-cream);
+      --deck-color-ink: var(--deck-ink);
+      --deck-color-muted: var(--deck-peri-soft);
+      --deck-color-primary: var(--deck-yellow);
+      --deck-color-accent: var(--deck-yellow);
+      --deck-color-border: color-mix(in oklab, var(--deck-cream) 35%, transparent);
+      /* Presenter and browsing chrome: ink panels with cream text. */
+      --deck-chrome-background: var(--deck-ink);
+      --deck-chrome-foreground: var(--deck-cream);
+      --deck-chrome-border: color-mix(in oklab, var(--deck-cream) 25%, transparent);
+
+      --deck-font-display: "Anton", "Arial Narrow", sans-serif;
+      --deck-font-sans: "Figtree", system-ui, sans-serif;
+      --deck-font-mono: "Geist Mono", ui-monospace, monospace;
+
+      --deck-line: 0.14em; /* ink outlines on cards, code and stickers */
+      --deck-rule: 0.08em; /* ruled boxes inside them */
+      --deck-shadow: 0.28em 0.28em 0 var(--deck-ink);
+      --deck-radius: 0.9em;
+      --deck-radius-card: 0.9em;
+      --deck-radius-inline: 0.3em;
+      --deck-radius-chrome: 0.75rem;
+      --deck-radius-chrome-inner: 0.5rem;
+      --deck-duration: 200ms;
+      --deck-transition-duration: 420ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --deck-duration: 0ms; --deck-transition-duration: 150ms; }
+    }
+
+    body {
+      min-block-size: 100dvh;
+      display: grid;
+      place-items: center;
+      background: var(--deck-color-background);
+      color: var(--deck-color-foreground);
+      font-family: var(--deck-font-sans);
+      font-weight: 500;
+      line-height: 1.35;
+      overflow: hidden;
+    }
+
+    ::selection { background: var(--deck-yellow); color: var(--deck-ink); }
+    code, kbd { font-family: var(--deck-font-mono); }
+  }
+
+  @layer deck {
+    /* The stage fills the window, so slide colours reach every edge.
+       Content sits in a centred 16:9 frame: the largest that fits.
+       --deck-vw and --deck-vh are 1% of that frame's width and height, so
+       everything scales with it and the deck looks the same on a laptop
+       and a projector. */
+    deck-stage {
+      display: block;
+      position: relative;
+      inline-size: 100vw;
+      block-size: 100svh;
+      container-type: size;
+      --deck-vw: calc(min(100cqw, 100cqh * 16 / 9) / 100);
+      --deck-vh: calc(min(100cqh, 100cqw * 9 / 16) / 100);
+    }
+
+    deck-slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: calc(2.05 * var(--deck-vw));
+      overflow: clip;
+    }
+
+    /* View Transitions: the first top-level heading morphs between slides,
+       everything else slides in the direction of travel. */
+    deck-slide deck-content > :is(h1, h2):not(:is(h1, h2) ~ *) { view-transition-name: deck-heading; }
+
+    ::view-transition-group(*) {
+      animation-duration: var(--deck-transition-duration);
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    ::view-transition-old(root) {
+      animation: var(--deck-transition-duration) cubic-bezier(0.2, 0.8, 0.2, 1) both deck-out;
+    }
+    ::view-transition-new(root) {
+      animation: var(--deck-transition-duration) cubic-bezier(0.2, 0.8, 0.2, 1) both deck-in;
+    }
+    :root[deck-direction="back"]::view-transition-old(root) { animation-name: deck-out-back; }
+    :root[deck-direction="back"]::view-transition-new(root) { animation-name: deck-in-back; }
+
+    @keyframes deck-out { to { opacity: 0; translate: -6% 0; } }
+    @keyframes deck-in { from { opacity: 0; translate: 6% 0; } }
+    @keyframes deck-out-back { to { opacity: 0; translate: 6% 0; } }
+    @keyframes deck-in-back { from { opacity: 0; translate: -6% 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*) { animation-duration: 0s; }
+      ::view-transition-old(*),
+      ::view-transition-new(*),
+      :root[deck-direction]::view-transition-old(root),
+      :root[deck-direction]::view-transition-new(root) {
+        animation: var(--deck-transition-duration) ease both deck-fade;
+      }
+      ::view-transition-old(*),
+      :root[deck-direction]::view-transition-old(root) { animation-direction: reverse; }
+      @keyframes deck-fade { from { opacity: 0; } }
+    }
+
+    deck-progress { view-transition-name: deck-progress; }
+    deck-progress span { view-transition-name: deck-progress-fill; }
+    ::view-transition-group(deck-progress) { animation: none; }
+    ::view-transition-old(deck-progress) { display: none; }
+    ::view-transition-new(deck-progress) { animation: none; }
+
+    deck-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.8em;
+      inline-size: calc(100 * var(--deck-vw));
+      block-size: calc(100 * var(--deck-vh));
+      padding: calc(6 * var(--deck-vh)) calc(6 * var(--deck-vw));
+    }
+    /* The heading stays at the top; the rest of the slide centres in the
+       space below it, so short slides do not leave half the frame empty. */
+    deck-slide[layout="default"] deck-content > :is(h1, h2):first-child { margin-block-end: auto; }
+    deck-slide[layout="default"] deck-content > :nth-last-child(1 of :not(deck-notes, deck-sticker)) { margin-block-end: auto; }
+
+    deck-notes { display: none; }
+
+    /* Print grain on the ground, under the content. */
+    deck-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--deck-grain);
+      opacity: 0.12;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    /* One sparkle per slide, in the frame's top-right margin, clear of
+       the content. */
+    deck-content::after {
+      content: "";
+      position: absolute;
+      inset-block-start: calc(2.5 * var(--deck-vh));
+      inset-inline-end: calc(1.6 * var(--deck-vw));
+      inline-size: calc(3.4 * var(--deck-vw));
+      aspect-ratio: 1;
+      background: var(--deck-sparkle) center / contain no-repeat;
+      pointer-events: none;
+    }
+    deck-slide[shapes="2"] deck-content::after {
+      inset-block: auto calc(4 * var(--deck-vh));
+      inline-size: calc(2.6 * var(--deck-vw));
+    }
+    deck-slide:has(deck-sticker:not([placement])) deck-content::after { display: none; }
+
+    /* Typography. Condensed caps for headings, Figtree for reading. */
+    deck-slide :is(h1, h2) {
+      font-family: var(--deck-font-display);
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: 0.005em;
+      text-wrap: balance;
+    }
+    deck-slide h1 { font-size: 3em; }
+    deck-slide h2 { font-size: 2.2em; }
+    /* A highlighted phrase in a heading: *like this* in the slide source. */
+    deck-slide :is(h1, h2) em { font-style: normal; color: var(--deck-yellow); }
+    deck-slide :is(h3, deck-card > h2) {
+      font-family: var(--deck-font-display);
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 1.3em;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      text-wrap: balance;
+    }
+    deck-slide :is(p, li, deck-muted) { text-wrap: pretty; }
+    deck-slide p, deck-slide li { font-size: 0.95em; }
+    deck-slide ul, deck-slide ol { padding-inline-start: 1.2em; display: grid; gap: 0.4em; }
+    deck-slide li::marker { color: var(--deck-yellow); }
+    deck-slide strong { color: var(--deck-yellow); font-weight: 800; }
+    deck-slide b { font-weight: 800; }
+    deck-slide :not(pre) > code {
+      font-size: 0.86em;
+      white-space: nowrap;
+      padding: 0.05em 0.35em;
+      border-radius: var(--deck-radius-inline);
+      background: var(--deck-cream);
+      color: var(--deck-ink);
+    }
+    /* Code inside a heading takes the heading's size, not a chip's. */
+    deck-slide :is(h1, h2, h3) code { font-size: 0.8em; padding: 0 0.2em; text-transform: none; }
+
+    deck-muted { display: block; color: var(--deck-color-muted); font-weight: 600; }
+
+    deck-slide a {
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+      border-radius: var(--deck-radius-inline);
+    }
+    deck-slide a:hover { text-decoration-thickness: 0.14em; }
+    deck-slide a:focus-visible {
+      outline: 0.12em solid currentColor;
+      outline-offset: 0.15em;
+      text-decoration-line: none;
+    }
+
+    /* The project link on the closing slide: the one thing to write down. */
+    deck-url {
+      display: block;
+      font-size: 1.5em;
+      font-weight: 800;
+      color: var(--deck-yellow);
+    }
+
+    deck-byline {
+      position: absolute;
+      inset-block-end: calc(5 * var(--deck-vh));
+      inset-inline: calc(6 * var(--deck-vw));
+      display: grid;
+      gap: 0.15em;
+      font-size: 0.75em;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    deck-byline p { font-size: 1em; }
+    deck-byline p:first-child { font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Title slides: periwinkle, with a giant ghost TAC behind. */
+    deck-slide[layout="title"]::before {
+      content: "TAC" / "";
+      position: absolute;
+      inset-block-start: calc(50% - 50 * var(--deck-vh) - 9 * var(--deck-vh));
+      inset-inline-end: calc(50% - 50 * var(--deck-vw) - 3 * var(--deck-vw));
+      font-family: var(--deck-font-display);
+      font-size: calc(78 * var(--deck-vh));
+      line-height: 0.8;
+      color: var(--deck-peri-deep);
+      pointer-events: none;
+    }
+    deck-slide[layout="title"] deck-content { justify-content: center; }
+    deck-slide[layout="title"] h1 { font-size: 9em; line-height: 0.85; color: var(--deck-yellow); }
+    deck-slide[layout="title"] h1 + h2 { font-size: 2.4em; }
+    deck-slide[layout="title"] h2:first-child { font-size: 2.6em; max-inline-size: 80%; }
+
+    /* Statement and section slides: a full-bleed colour break, yellow or
+       coral, with ink type. Cards stay cream, as everywhere else. */
+    deck-slide:is([layout="statement"], [layout="section"]) {
+      --deck-frame: var(--deck-yellow);
+      background: var(--deck-frame);
+      color: var(--deck-ink);
+    }
+    deck-slide[tone="red"] { --deck-frame: var(--deck-coral); }
+    deck-slide:is([layout="statement"], [layout="section"]) deck-content { justify-content: center; }
+    deck-slide:is([layout="statement"], [layout="section"]) deck-content > :is(h1, h2) {
+      max-inline-size: 85%;
+      font-size: 3.4em;
+      line-height: 0.92;
+    }
+    deck-slide[layout="statement"] deck-content > h1 { font-size: 4.4em; }
+    /* Highlights on a colour break are periwinkle: 5.9:1 on yellow, 3.2:1
+       on coral, so display sizes only. */
+    deck-slide:is([layout="statement"], [layout="section"]) :is(h1, h2) em { color: var(--deck-peri); }
+    deck-slide:is([layout="statement"], [layout="section"]) li::marker { color: var(--deck-ink); }
+    deck-slide:is([layout="statement"], [layout="section"]) deck-muted { color: var(--deck-ink); }
+
+    /* A sticker: a round badge with text running around its edge. One per
+       slide, top right (the three standards), or bottom right on a title. */
+    deck-sticker {
+      position: absolute;
+      inset-block-start: calc(3 * var(--deck-vh));
+      inset-inline-end: calc(3.5 * var(--deck-vw));
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      inline-size: calc(12 * var(--deck-vw));
+      aspect-ratio: 1;
+      rotate: var(--deck-sticker-turn, -8deg);
+      border-radius: 50%;
+      background: var(--deck-sticker-fill, var(--deck-yellow));
+      border: calc(0.35 * var(--deck-vw)) solid var(--deck-ink);
+      box-shadow: calc(0.35 * var(--deck-vw)) calc(0.35 * var(--deck-vw)) 0 var(--deck-ink);
+      color: var(--deck-ink);
+      pointer-events: none;
+    }
+    deck-sticker svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+    deck-sticker text {
+      font-family: var(--deck-font-sans);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.18em;
+      fill: currentColor;
+    }
+    deck-sticker span {
+      font-family: var(--deck-font-display);
+      font-size: calc(6 * var(--deck-vw));
+      line-height: 1;
+    }
+    /* No number: a yellow dot in the middle. */
+    deck-sticker span:empty {
+      inline-size: 34%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--deck-yellow);
+      border: calc(0.35 * var(--deck-vw)) solid var(--deck-ink);
+    }
+    deck-sticker[tone="coral"] { --deck-sticker-fill: var(--deck-coral); }
+    deck-sticker[tone="cream"] { --deck-sticker-fill: var(--deck-cream); }
+    deck-sticker[turn="right"] { --deck-sticker-turn: 7deg; }
+    deck-sticker[placement="bottom"] {
+      inset-block: auto calc(50% - 50 * var(--deck-vh) + 10 * var(--deck-vh));
+      inset-inline-end: calc(50% - 50 * var(--deck-vw) + 7 * var(--deck-vw));
+      inline-size: calc(17 * var(--deck-vw));
+    }
+    deck-slide:has(deck-sticker:not([placement])) deck-content > h2:first-child { padding-inline-end: calc(14 * var(--deck-vw)); }
+
+    deck-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8em;
+      min-inline-size: 0;
+    }
+
+    deck-flow {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0.8em;
+    }
+    deck-flow > deck-flow-arrow {
+      display: grid;
+      place-items: center;
+      font-family: var(--deck-font-display);
+      font-size: 2em;
+      color: var(--deck-yellow);
+    }
+    deck-flow:has(deck-flow-arrow) { grid-auto-columns: auto; grid-template-columns: 1fr auto 1fr auto 1fr; }
+
+    deck-columns {
+      display: grid;
+      grid-template-columns: repeat(var(--deck-columns, 2), minmax(0, 1fr));
+      gap: 1.3em;
+      align-items: start;
+      min-block-size: 0;
+    }
+    deck-columns[count="3"] { --deck-columns: 3; }
+    deck-columns[middle] { align-items: center; }
+    deck-columns[wide="start"] { grid-template-columns: 3fr 2fr; }
+    deck-columns[wide="end"] { grid-template-columns: 2fr 3fr; }
+
+    /* Cards: cream, yellow or coral blocks with an ink outline and a solid
+       offset shadow, like a printed sticker. */
+    deck-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45em;
+      padding: 0.9em 1.1em;
+      border-radius: var(--deck-radius-card);
+      background: var(--deck-card-fill, var(--deck-cream));
+      color: var(--deck-ink);
+      border: var(--deck-line) solid var(--deck-ink);
+      box-shadow: var(--deck-shadow);
+    }
+    deck-card[tone="bad"] { --deck-card-fill: var(--deck-coral); }
+    deck-card[tone="good"] { --deck-card-fill: var(--deck-yellow); }
+    deck-card p, deck-card li { font-size: 0.8em; }
+    deck-card li::marker { color: var(--deck-ink); }
+    deck-card strong { color: var(--deck-red); }
+    deck-card :not(pre) > code { background: color-mix(in oklab, var(--deck-ink) 9%, transparent); }
+    /* Lists in a card are ruled boxes. */
+    deck-card ul {
+      list-style: none;
+      padding: 0;
+      gap: 0;
+      border: var(--deck-rule) solid var(--deck-ink);
+    }
+    deck-card ul > li {
+      padding: 0.35em 0.6em;
+      border-block-start: var(--deck-rule) solid var(--deck-ink);
+    }
+    deck-card ul > li:first-child { border-block-start: 0; }
+    deck-card ul > li > code { background: none; padding: 0; }
+    deck-card ol { gap: 0.35em; }
+    deck-card ol > li::marker { font-family: var(--deck-font-display); color: var(--deck-ink); }
+
+    /* Code: a cream panel with an ink title bar, outline and shadow. */
+    deck-code {
+      display: flex;
+      flex-direction: column;
+      min-inline-size: 0;
+      border: var(--deck-line) solid var(--deck-ink);
+      border-radius: var(--deck-radius);
+      box-shadow: var(--deck-shadow);
+      overflow: hidden;
+      background: var(--deck-paper);
+    }
+    deck-code-title {
+      padding: 0.4em 0.9em;
+      font-family: var(--deck-font-mono);
+      font-size: 0.62em;
+      font-weight: 500;
+      color: var(--deck-cream);
+      background: var(--deck-ink);
+    }
+    deck-slide pre.astro-code {
+      padding: 0.75em 0.95em;
+      /* Code is the evidence, so 0.62em is the floor: trim a snippet to
+         fit rather than shrink it. */
+      font-size: 0.66em;
+      line-height: 1.5;
+      overflow: auto;
+      border: var(--deck-line) solid var(--deck-ink);
+      border-radius: var(--deck-radius);
+      box-shadow: var(--deck-shadow);
+      color: var(--shiki-light);
+      background-color: var(--shiki-light-bg);
+    }
+    deck-slide pre.astro-code span { color: var(--shiki-light); }
+    deck-code pre.astro-code { border: 0; border-radius: 0; box-shadow: none; }
+    deck-code[size="sm"] pre.astro-code { font-size: 0.62em; line-height: 1.4; }
+    deck-code[size="lg"] pre.astro-code { font-size: 0.8em; }
+    /* Hero snippet: the only thing on the slide, so it sizes to its
+       content and reads from the back row. */
+    deck-code[size="xl"] { inline-size: fit-content; max-inline-size: 100%; }
+    deck-code[size="xl"] pre.astro-code { font-size: 1.1em; }
+
+    /* A slide that is only a list gets room-sized type. */
+    deck-slide[layout="default"] deck-content > ul { font-size: 1.4em; }
+
+    /* Progress bar: a yellow fill on an ink track. */
+    deck-progress {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: 6px;
+      background: color-mix(in oklab, var(--deck-ink) 55%, transparent);
+    }
+    deck-progress span {
+      display: block;
+      block-size: 100%;
+      inline-size: var(--deck-progress, 0%);
+      background: var(--deck-yellow);
+    }
+
+    /* Notes overlay (N) on the main window. */
+    deck-presenter { display: none; }
+    :root[deck-notes] deck-presenter {
+      display: block;
+      position: fixed;
+      inset-inline: 1rem;
+      inset-block-end: 1rem;
+      max-block-size: 35dvh;
+      overflow: auto;
+      padding: 1rem 1.25rem;
+      border-radius: var(--deck-radius-chrome);
+      background: color-mix(in oklab, var(--deck-chrome-background) 96%, transparent);
+      color: var(--deck-chrome-foreground);
+      border: 1px solid var(--deck-chrome-border);
+      font-size: 1.1rem;
+      box-shadow: 0 0.5rem 2rem oklch(0 0 0 / 0.3);
+    }
+
+    /* Presenter window (P): slide on top, notes and timer below. */
+    :root[deck-presenter] body {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      place-items: stretch;
+      gap: 1rem;
+      padding: 1rem;
+      overflow: auto;
+      background: var(--deck-ink);
+    }
+    :root[deck-presenter] deck-stage {
+      inline-size: min(100%, 55dvh * 16 / 9);
+      block-size: auto;
+      aspect-ratio: 16 / 9;
+      justify-self: center;
+      border: 1px solid var(--deck-chrome-border);
+      border-radius: var(--deck-radius-chrome-inner);
+      overflow: hidden;
+      background: var(--deck-color-background);
+    }
+    :root[deck-presenter] deck-presenter {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 1.35rem;
+      color: var(--deck-chrome-foreground);
+    }
+    :root[deck-presenter] deck-progress { display: none; }
+
+    deck-presenter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      align-items: center;
+      font-family: var(--deck-font-mono);
+      font-size: 0.8em;
+      color: var(--deck-peri-soft);
+    }
+    deck-presenter-meta [data-timer] { color: var(--deck-yellow); font-size: 1.4em; }
+    :root:not([deck-presenter]) deck-presenter-meta :is([data-timer], [data-timer-reset]) { display: none; }
+    deck-presenter-meta button {
+      font: inherit;
+      padding: 0.2em 0.6em;
+      border-radius: var(--deck-radius-chrome-inner);
+      border: 1px solid var(--deck-chrome-border);
+      background: transparent;
+      color: var(--deck-chrome-foreground);
+      cursor: pointer;
+      transition: background-color var(--deck-duration);
+    }
+    deck-presenter-meta button:hover { background: color-mix(in oklab, var(--deck-cream) 12%, transparent); }
+    deck-presenter-notes { display: block; }
+    deck-presenter-notes :is(ul, ol) { padding-inline-start: 1.2em; display: grid; gap: 0.4em; }
+    deck-presenter-notes code { color: var(--deck-yellow); }
+
+    deck-help {
+      position: fixed;
+      inset-block-start: 1rem;
+      inset-inline: 1rem;
+      display: grid;
+      gap: 0.4rem;
+      justify-items: center;
+      padding: 0.75rem 1rem;
+      border-radius: var(--deck-radius-chrome);
+      background: var(--deck-chrome-background);
+      color: var(--deck-chrome-foreground);
+      border: 1px solid var(--deck-chrome-border);
+      font-size: 1rem;
+      z-index: 3;
+    }
+    deck-help kbd {
+      padding: 0.05em 0.35em;
+      border: 1px solid var(--deck-chrome-border);
+      border-radius: var(--deck-radius-inline);
+    }
+
+    :is(deck-help, deck-presenter-meta button):focus-visible {
+      outline: 2px solid var(--deck-yellow);
+      outline-offset: 2px;
+    }
+
+    deck-toast {
+      position: fixed;
+      inset-block-start: 1rem;
+      inset-inline: 0;
+      inline-size: fit-content;
+      max-inline-size: calc(100% - 2rem);
+      margin-inline: auto;
+      padding: 0.6rem 1rem;
+      border-radius: var(--deck-radius-chrome);
+      background: var(--deck-chrome-background);
+      border: 1px solid var(--deck-chrome-border);
+      color: var(--deck-chrome-foreground);
+      font-size: 1rem;
+      text-wrap: balance;
+      text-align: center;
+      z-index: 3;
+    }
+    deck-toast:empty { display: none; }
+
+    /* Slide nav: fades in while a mouse moves, so a projector shows only
+       the slide. Touch screens always show it. */
+    deck-nav {
+      position: fixed;
+      inset-block-end: calc(6px + 0.75rem);
+      inset-inline-end: 0.75rem;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      border-radius: var(--deck-radius-chrome);
+      background: var(--deck-chrome-background);
+      border: 1px solid var(--deck-chrome-border);
+      color: var(--deck-chrome-foreground);
+      font-family: var(--deck-font-mono);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      view-transition-name: deck-nav;
+      opacity: 0;
+      translate: 0 0.5rem;
+      transition: opacity var(--deck-duration), translate var(--deck-duration);
+    }
+    :root[deck-pointer] deck-nav,
+    deck-nav:hover,
+    deck-nav:focus-within {
+      opacity: 1;
+      translate: 0 0;
+    }
+    @media (pointer: coarse) {
+      deck-nav { opacity: 1; translate: 0 0; }
+    }
+    :root[deck-presenter] deck-nav { display: none; }
+    deck-nav :is(a, span) {
+      display: grid;
+      place-items: center;
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+      border-radius: var(--deck-radius-chrome-inner);
+      color: inherit;
+    }
+    deck-nav span { opacity: 0.3; }
+    deck-nav a:hover { background: color-mix(in oklab, var(--deck-cream) 14%, transparent); }
+    deck-nav a:focus-visible {
+      outline: 2px solid var(--deck-yellow);
+      outline-offset: 1px;
+    }
+    deck-nav svg { inline-size: 1.25rem; }
+    deck-nav-position {
+      padding-inline: 0.5rem;
+      color: var(--deck-peri-soft);
+    }
+    ::view-transition-group(deck-nav) { animation: none; }
+    ::view-transition-old(deck-nav) { display: none; }
+    ::view-transition-new(deck-nav) { animation: none; }
+
+    /* Phones, upright or sideways: each slide becomes a scrolling page at
+       reading size. Columns stack, the flow turns vertical, notes sit
+       underneath, and the nav is a bar along the bottom. */
+    @media (orientation: portrait) and (max-width: 48rem), (max-height: 30rem) {
+      body {
+        display: block;
+        place-items: normal;
+        overflow: auto;
+      }
+      deck-stage {
+        inline-size: 100%;
+        block-size: auto;
+        container-type: inline-size;
+        --deck-vw: calc(100cqw / 100);
+        --deck-vh: calc(100cqw / 100);
+      }
+      deck-slide {
+        position: relative;
+        inset: auto;
+        display: block;
+        min-block-size: 100svh;
+        font-size: 1.125rem;
+      }
+      deck-content {
+        inline-size: auto;
+        block-size: auto;
+        min-block-size: 100svh;
+        justify-content: flex-start;
+        padding: 1.5rem 1rem 5.5rem;
+      }
+      deck-slide[layout="default"] deck-content > :is(h1, h2):first-child,
+      deck-slide[layout="default"] deck-content > :nth-last-child(1 of :not(deck-notes, deck-sticker)) { margin-block-end: 0; }
+      deck-slide:is([layout="statement"], [layout="section"]) deck-content > :is(h1, h2) { max-inline-size: none; font-size: 2.6em; }
+      deck-columns,
+      deck-columns[count="3"],
+      deck-columns:is([wide="start"], [wide="end"]) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      deck-flow,
+      deck-flow:has(deck-flow-arrow) {
+        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      deck-flow > deck-flow-arrow { rotate: 90deg; }
+
+      deck-slide[layout="title"] h1 { font-size: 6em; }
+      deck-slide[layout="title"]::before { font-size: 60vw; inset-block-start: -4vw; inset-inline-end: -4vw; }
+
+      deck-slide pre.astro-code,
+      deck-code[size] pre.astro-code,
+      deck-code-title {
+        font-size: max(0.62em, 0.8125rem);
+      }
+      deck-slide pre.astro-code {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      deck-sticker {
+        inset-block-start: 1rem;
+        inset-inline-end: 1rem;
+        inline-size: 5rem;
+        border-width: 3px;
+        box-shadow: 3px 3px 0 var(--deck-ink);
+      }
+      deck-sticker span { font-size: 2.5rem; }
+      deck-sticker text { font-size: 15px; }
+      deck-sticker[placement="bottom"] { position: relative; inset: auto; margin: 1.5rem 0 0 auto; inline-size: 7rem; }
+      deck-slide:has(deck-sticker:not([placement])) deck-content > h2:first-child {
+        padding-inline-end: 5.5rem;
+      }
+
+      deck-byline {
+        position: static;
+        margin-block-start: 1.5rem;
+      }
+
+      deck-notes {
+        display: block;
+        margin-block-start: 1rem;
+        padding: 0.75rem 1rem;
+        border-radius: var(--deck-radius-chrome);
+        background: var(--deck-chrome-background);
+        color: var(--deck-chrome-foreground);
+        font-size: 0.9em;
+      }
+      deck-notes summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      deck-notes-body {
+        display: grid;
+        margin-block-start: 0.5rem;
+      }
+
+      deck-nav {
+        inset-inline: 0;
+        inset-block-end: 6px;
+        justify-content: space-between;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0;
+        border-inline: 0;
+        border-block-end: 0;
+        opacity: 1;
+        translate: 0 0;
+      }
+      deck-nav :is(a, span) {
+        inline-size: 3rem;
+        block-size: 3rem;
+      }
+    }
+  }
+</style>
+
+<script>
+  // Each slide is its own page. This script moves between pages, keeps the
+  // presenter window in step, and keeps per-tab state (theme, notes, timer)
+  // in sessionStorage so it survives the page loads. The inline script in
+  // <head> applies that state before first paint.
+  const root = document.documentElement;
+  const stage = document.querySelector<HTMLElement>("deck-stage")!;
+  const slide = document.querySelector<HTMLElement>("deck-slide")!;
+  const help = document.querySelector<HTMLElement>("deck-help");
+  const notesEl = document.querySelector<HTMLElement>("[data-notes]");
+  const positionEl = document.querySelector<HTMLElement>("[data-position]");
+  const labelEl = document.querySelector<HTMLElement>("[data-label]");
+  const budgetEl = document.querySelector<HTMLElement>("[data-budget]");
+  const timerEl = document.querySelector<HTMLElement>("[data-timer]");
+  const isPresenter = root.hasAttribute("deck-presenter");
+  const channel = "BroadcastChannel" in window ? new BroadcastChannel("tac-deck") : null;
+
+  const position = Number(stage.getAttribute("position"));
+  const total = Number(stage.getAttribute("total"));
+
+  const store = {
+    get: (key: string) => { try { return sessionStorage.getItem(key); } catch { return null; } },
+    set: (key: string, value: string | null) => {
+      try {
+        if (value === null) sessionStorage.removeItem(key);
+        else sessionStorage.setItem(key, value);
+      } catch {}
+    },
+  };
+
+  // Where the deck is heading. It runs ahead of `position` while the next
+  // page loads, so fast key presses count from the right slide.
+  let destination = position;
+
+  function go(n: number, { broadcast = true } = {}) {
+    const target = Math.max(1, Math.min(total, n));
+    if (target === destination) return;
+    // Fallback for browsers without the Navigation API; see <head>.
+    store.set("deck-direction", target < destination ? "back" : "forward");
+    destination = target;
+    if (broadcast) channel?.postMessage({ type: "goto", n: target });
+    location.assign(`/${target}/${location.search}`);
+  }
+
+  channel?.addEventListener("message", (event) => {
+    if (event.data?.type === "goto") go(event.data.n, { broadcast: false });
+    if (event.data?.type === "theme") applyTheme(event.data.theme);
+  });
+
+  // Presenter details for this slide.
+  if (positionEl) positionEl.textContent = `${position} / ${total}`;
+  if (labelEl) labelEl.textContent = slide.getAttribute("label") ?? "";
+  if (budgetEl) {
+    const minutes = slide.getAttribute("minutes");
+    budgetEl.textContent = minutes ? `~${minutes} min` : "";
+  }
+  if (notesEl) {
+    const notes = slide.querySelector("deck-notes-body");
+    notesEl.innerHTML = notes ? notes.innerHTML : "<p>No notes for this slide.</p>";
+  }
+
+  // Timer for the presenter view. Starts when the presenter window opens and
+  // keeps running across slides.
+  if (isPresenter && timerEl) {
+    let started = Number(store.get("deck-timer-start")) || Date.now();
+    store.set("deck-timer-start", String(started));
+    const tick = () => {
+      const s = Math.floor((Date.now() - started) / 1000);
+      timerEl.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    };
+    tick();
+    setInterval(tick, 1000);
+    document.querySelector("[data-timer-reset]")?.addEventListener("click", (event) => {
+      started = Date.now();
+      store.set("deck-timer-start", String(started));
+      tick();
+      // Hand the keyboard straight back to the slides.
+      (event.currentTarget as HTMLElement).blur();
+    });
+  }
+
+  // One line of feedback at the top of the window, read out by screen
+  // readers, gone after a few seconds.
+  const toast = document.querySelector<HTMLElement>("deck-toast");
+  let toastTimer: number | undefined;
+  function say(message: string) {
+    if (!toast) return;
+    toast.textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => { toast.textContent = ""; }, 6000);
+  }
+
+  function applyTheme(theme: string | null) {
+    if (theme) root.setAttribute("theme", theme);
+    else root.removeAttribute("theme");
+    store.set("deck-theme", theme);
+  }
+
+  // The presenter window and the main window share one theme.
+  function cycleTheme() {
+    const theme = root.getAttribute("theme");
+    const next = theme === "dark" ? "light" : theme === "light" ? null : "dark";
+    applyTheme(next);
+    channel?.postMessage({ type: "theme", theme: next });
+    say(`Theme: ${next ?? "system"}`);
+  }
+
+  function setHelp(open: boolean) {
+    if (!help || help.hidden === !open) return;
+    help.hidden = !open;
+    if (open) help.focus();
+    else if (document.activeElement === help) help.blur();
+  }
+
+  function openPresenter() {
+    const popup = window.open(`/${position}/?presenter`, "tac-presenter", "popup,width=1100,height=900");
+    if (!popup) say("The presenter window was blocked. Allow pop-ups for this site, then press P again.");
+  }
+
+  function toggleNotes() {
+    const on = root.toggleAttribute("deck-notes");
+    store.set("deck-notes", on ? "1" : null);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    // Only text entry keeps its keys. A focused button (Reset timer) must
+    // not swallow the arrows, or navigation looks broken mid-talk.
+    if ((event.target as Element).closest?.("input, textarea, select, [contenteditable]")) return;
+
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+      case "PageDown":
+      case " ":
+        event.preventDefault();
+        go(destination + 1);
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+      case "PageUp":
+        event.preventDefault();
+        go(destination - 1);
+        break;
+      case "Home":
+        go(1);
+        break;
+      case "End":
+        go(total);
+        break;
+      case "n":
+      case "N":
+        toggleNotes();
+        break;
+      case "t":
+      case "T":
+        cycleTheme();
+        break;
+      case "p":
+      case "P":
+        openPresenter();
+        break;
+      case "?":
+        setHelp(!!help?.hidden);
+        break;
+      case "Escape":
+        setHelp(false);
+        break;
+    }
+  });
+
+  // The slide nav shows while a mouse moves, then fades. A presenter on a
+  // keyboard or clicker never sees it. Touch screens always show it (CSS).
+  let pointerIdle: number | undefined;
+  const showPointer = () => {
+    root.setAttribute("deck-pointer", "");
+    store.set("deck-pointer", String(Date.now()));
+    clearTimeout(pointerIdle);
+    pointerIdle = window.setTimeout(() => root.removeAttribute("deck-pointer"), 2500);
+  };
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType === "mouse") showPointer();
+  });
+  if (root.hasAttribute("deck-pointer")) showPointer();
+
+  // Click a slide to move: the left third goes back, anywhere else forward.
+  // Links, code, notes and selected text keep their own clicks. Off when a
+  // slide reads as a scrolling page (phones) and in the presenter preview.
+  const pageLayout = matchMedia("(orientation: portrait) and (max-width: 48rem), (max-height: 30rem)");
+  stage.addEventListener("click", (event) => {
+    if (isPresenter || pageLayout.matches || event.button !== 0) return;
+    if ((event.target as Element).closest("a, button, summary, pre, code, deck-notes, tac-alert")) return;
+    if (String(getSelection() ?? "")) return;
+    const box = stage.getBoundingClientRect();
+    go(destination + ((event.clientX - box.left) / box.width < 1 / 3 ? -1 : 1));
+  });
+
+  // Coming back to this page from the back/forward cache: it is current again.
+  addEventListener("pageshow", (event) => {
+    if (event.persisted) destination = position;
+  });
+</script>

@@ -1,0 +1,56 @@
+---
+minutes: 1.5
+label: "Style API: token layers"
+---
+
+## Three layers *of tokens*
+
+<deck-flow>
+
+<deck-card>
+
+### Global token
+
+`--tac-color-error`
+
+On `:root`. Sub-themes override these.
+
+</deck-card>
+
+<deck-flow-arrow aria-hidden="true">→</deck-flow-arrow>
+
+<deck-card>
+
+### Component token
+
+`--tac-alert-level-color`
+
+On the tag. Defaults to a global token.
+
+</deck-card>
+
+<deck-flow-arrow aria-hidden="true">→</deck-flow-arrow>
+
+<deck-card>
+
+### Attribute
+
+`[alert-level="error"]`
+
+Swaps which token the component token points at.
+
+</deck-card>
+
+</deck-flow>
+
+<deck-muted>Re-brand a site? Change one layer. Touch zero components.</deck-muted>
+
+<Notes>
+
+- Slow down here. The rest of the style API depends on this slide.
+- Global tokens are the design system.
+- Attributes set component tokens. Declarations read them. Nothing is hard-coded.
+- Yes, tokens say `color`. Blame CSS.
+- All spacing comes from one base unit, `--tac-spacing: 0.25rem`, via `calc()`. Type uses a modular scale from a base size and ratio.
+
+</Notes>

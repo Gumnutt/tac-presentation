@@ -1,0 +1,54 @@
+---
+minutes: 1
+label: Hook
+---
+
+## Somewhere, HTML *stopped meaning anything.*
+
+<deck-columns>
+
+<CodeBlock title="Tailwind, rendered">
+
+```html
+<div role="alert" class="flex gap-2 rounded-lg
+  border p-3 border-red-200 bg-red-50
+  text-red-800 dark:border-red-900
+  dark:bg-red-950 dark:text-red-200">
+  <svg class="size-5 shrink-0">…</svg>
+  <div class="flex flex-col gap-1">
+    <p class="font-semibold">Payment failed</p>
+    <div class="text-sm">…</div>
+  </div>
+</div>
+```
+
+</CodeBlock>
+
+<CodeBlock title="TAC, rendered">
+
+```html
+<tac-alert role="alert" alert-level="error">
+  <svg>…</svg>
+  <tac-alert-body>
+    <p alert-heading>Payment failed</p>
+    <tac-alert-content>…</tac-alert-content>
+  </tac-alert-body>
+</tac-alert>
+```
+
+</CodeBlock>
+
+</deck-columns>
+
+<deck-muted>A component hides it from you. Not from the browser.</deck-muted>
+
+<Notes>
+
+- Say nothing for a few seconds. Let them squint.
+- Both sides are the HTML the browser gets. Same alert, same content, same role.
+- Left: nothing says "error alert". You guess it from six red classes.
+- Yes, you wrap it in a component. Your dev tools, your CSS and the next developer still see this.
+- Right: the tag says what it is. The attribute says which kind. Same shape as `<button type="submit" disabled>`.
+- Ask: how do you make a warning alert? On the left, swap six classes. On the right, change one attribute.
+
+</Notes>

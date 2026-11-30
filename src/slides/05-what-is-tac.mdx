@@ -1,0 +1,54 @@
+---
+minutes: 1
+label: "TAC in one slide"
+---
+
+## TAC in *one slide*
+
+<deck-flow>
+
+<deck-card>
+
+### Tag
+
+The component. Native first, then a custom tag.
+
+`<tac-alert>`
+
+</deck-card>
+
+<deck-flow-arrow aria-hidden="true">→</deck-flow-arrow>
+
+<deck-card>
+
+### Attributes
+
+Its variants. Its API.
+
+`alert-level="error"`
+
+</deck-card>
+
+<deck-flow-arrow aria-hidden="true">→</deck-flow-arrow>
+
+<deck-card>
+
+### Classes
+
+Last resort. Generic styles only.
+
+</deck-card>
+
+</deck-flow>
+
+<deck-muted>Not a new framework. The web, used as designed.</deck-muted>
+<Notes>
+
+- Jordan Brennan coined TAC in his article "TAC: a new CSS methodology". The link is on the last slide.
+- It is plain HTML, CSS and optional JavaScript. No build step, no dependencies.
+- Same idea as native HTML: `<button type="submit" disabled>`. The tag says what it is. Attributes say which kind.
+- Classes never define a component or a variant. They are for generic styles only.
+- Behaviour comes last. JavaScript toggles attributes and CSS responds. The markup does not change, so nothing breaks.
+- Next: one letter at a time.
+
+</Notes>

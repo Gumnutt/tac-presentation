@@ -435,21 +435,41 @@ const neighbours = [position - 1, position + 1].filter((n) => n >= 1 && n <= tot
       color: var(--deck-ink);
       pointer-events: none;
     }
-    deck-sticker svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
-    deck-sticker text {
+    /* The ring: each character sits in a slot from the top edge down to the
+       centre, and the slot turns about the centre. Characters are spread
+       evenly around the full circle, starting at nine o'clock. */
+    deck-sticker-ring {
+      position: absolute;
+      inset: 0;
+      container-type: inline-size; /* the characters are sized in cqi of the sticker */
       font-family: var(--deck-font-sans);
       font-weight: 800;
-      font-size: 17px;
-      letter-spacing: 0.18em;
-      fill: currentColor;
+      line-height: 1;
     }
-    deck-sticker span {
+    /* The ring turns slowly about the centre, unless motion is reduced. */
+    @media (prefers-reduced-motion: no-preference) {
+      deck-sticker-ring { animation: deck-sticker-spin 24s linear infinite; }
+    }
+    @keyframes deck-sticker-spin { to { rotate: 1turn; } }
+    deck-sticker-ring > span {
+      position: absolute;
+      font-size: 8.5cqi;
+      inset-block: 0 50%;
+      inset-inline-start: calc(50% - 0.5em);
+      inline-size: 1em;
+      padding-block-start: 7cqi;
+      text-align: center;
+      white-space: pre;
+      transform-origin: 50% 100%;
+      rotate: calc((var(--i) + 0.5) / var(--n) * 1turn - 0.25turn);
+    }
+    deck-sticker > span {
       font-family: var(--deck-font-display);
       font-size: calc(6 * var(--deck-vw));
       line-height: 1;
     }
     /* No number: a yellow dot in the middle. */
-    deck-sticker span:empty {
+    deck-sticker > span:empty {
       inline-size: 34%;
       aspect-ratio: 1;
       border-radius: 50%;
@@ -834,8 +854,8 @@ const neighbours = [position - 1, position + 1].filter((n) => n >= 1 && n <= tot
         border-width: 3px;
         box-shadow: 3px 3px 0 var(--deck-ink);
       }
-      deck-sticker span { font-size: 2.5rem; }
-      deck-sticker text { font-size: 15px; }
+      deck-sticker > span { font-size: 2.5rem; }
+      deck-sticker-ring > span { font-size: 7.5cqi; }
       deck-sticker[placement="bottom"] { position: relative; inset: auto; margin: 1.5rem 0 0 auto; inline-size: 7rem; }
       deck-slide:has(deck-sticker:not([placement])) deck-content > h2:first-child {
         padding-inline-end: 5.5rem;
